@@ -156,46 +156,47 @@
     height: var(--h, 165%); aspect-ratio: 1; border-radius: 50%;
     opacity: var(--fond-errant-opacite);
     will-change: translate, scale;
-    background: radial-gradient(closest-side at 50% 50%, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 34%, color-mix(in srgb, var(--c) 20%, transparent) 58%, transparent 80%);
+    background: radial-gradient(closest-side at 50% 50%, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 40%, color-mix(in srgb, var(--c) 20%, transparent) 66%, transparent 86%);
   }
-  .fond-errant > i:nth-child(1) { --c: var(--bleu);     left: -6%; animation: fond-errant-a 23s ease-in-out infinite }
-  .fond-errant > i:nth-child(2) { --c: var(--violet);   left: 24%; animation: fond-errant-b 29s ease-in-out -7s infinite }
-  .fond-errant > i:nth-child(3) { --c: var(--rouge);    --h: 150%; left: 50%; animation: fond-errant-c 37s ease-in-out -19s infinite }
-  .fond-errant > i:nth-child(4) { --c: var(--sarcelle); --h: 172%; left: 72%; animation: fond-errant-d 43s ease-in-out -31s infinite }
+  .fond-errant > i:nth-child(1) { --c: var(--bleu);    --h: 250%; left: 2%;  animation: fond-errant-a 23s ease-in-out infinite }
+  .fond-errant > i:nth-child(2) { --c: var(--violet);  --h: 270%; left: 22%; animation: fond-errant-b 29s ease-in-out -7s infinite }
+  .fond-errant > i:nth-child(3) { --c: var(--rouge);   --h: 240%; left: 42%; animation: fond-errant-c 37s ease-in-out -19s infinite }
+  .fond-errant > i:nth-child(4) { --c: var(--sarcelle); --h: 290%; left: 62%; animation: fond-errant-d 43s ease-in-out -31s infinite }
 
   @keyframes fond-errant-a {
-    0% { translate: -16.5% -41.6%; scale: 1 }
-    13% { translate: 22% -43.4%; scale: 1.25 }
-    31% { translate: 60.5% -39.8%; scale: 0.8 }
-    44% { translate: 38.5% -42.8%; scale: 1.1 }
-    67% { translate: -5.5% -39.1%; scale: 1.35 }
-    82% { translate: 16.5% -42.1%; scale: 0.9 }
-    100% { translate: -16.5% -41.6%; scale: 1 }
+    0% { translate: -12% -46%; scale: 1.00 }
+    15% { translate: 11% -52%; scale: 1.10 }
+    33% { translate: -7% -26%; scale: 0.98 }
+    52% { translate: 9% -48%; scale: 1.15 }
+    71% { translate: -11% -32%; scale: 0.99 }
+    86% { translate: 5% -53%; scale: 1.06 }
+    100% { translate: -12% -46%; scale: 1.00 }
   }
   @keyframes fond-errant-b {
-    0% { translate: 66% -40.5%; scale: 1.1 }
-    19% { translate: 33% -43.5%; scale: 0.85 }
-    36% { translate: -11% -41.2%; scale: 1.3 }
-    52% { translate: 19.2% -38.7%; scale: 1 }
-    71% { translate: 77% -42.4%; scale: 1.2 }
-    88% { translate: 49.5% -39.5%; scale: 0.9 }
-    100% { translate: 66% -40.5%; scale: 1.1 }
+    0% { translate: 10% -30%; scale: 1.07 }
+    18% { translate: -11% -50%; scale: 0.98 }
+    35% { translate: 7% -24%; scale: 1.14 }
+    54% { translate: -9% -54%; scale: 1.00 }
+    73% { translate: 11% -36%; scale: 0.99 }
+    88% { translate: -4% -27%; scale: 1.10 }
+    100% { translate: 10% -30%; scale: 1.07 }
   }
   @keyframes fond-errant-c {
-    0% { translate: 33% -39%; scale: 0.9 }
-    22% { translate: 99% -41.6%; scale: 1.3 }
-    39% { translate: 66% -43.9%; scale: 1 }
-    61% { translate: 5.5% -40.9%; scale: 1.4 }
-    77% { translate: 44% -42.9%; scale: 0.8 }
-    100% { translate: 33% -39%; scale: 0.9 }
+    0% { translate: 5% -44%; scale: 0.99 }
+    21% { translate: -11% -25%; scale: 1.13 }
+    40% { translate: 10% -51%; scale: 1.04 }
+    59% { translate: -5% -30%; scale: 1.18 }
+    78% { translate: 8% -48%; scale: 0.98 }
+    100% { translate: 5% -44%; scale: 0.99 }
   }
   @keyframes fond-errant-d {
-    0% { translate: 110% -42.1%; scale: 1.2 }
-    17% { translate: 55% -39.6%; scale: 0.9 }
-    46% { translate: 11% -43.5%; scale: 1.3 }
-    63% { translate: -22% -40.4%; scale: 1 }
-    84% { translate: 82.5% -41.1%; scale: 1.15 }
-    100% { translate: 110% -42.1%; scale: 1.2 }
+    0% { translate: -9% -52%; scale: 1.08 }
+    17% { translate: 11% -28%; scale: 0.99 }
+    38% { translate: -10% -50%; scale: 1.14 }
+    57% { translate: 6% -26%; scale: 1.00 }
+    76% { translate: -5% -54%; scale: 1.10 }
+    89% { translate: 10% -38%; scale: 0.98 }
+    100% { translate: -9% -52%; scale: 1.08 }
   }
 
   .nappes {
@@ -340,13 +341,15 @@
 
   @media (prefers-reduced-motion: reduce) {
     .nappes *, .fond-errant > i { animation: none !important }
-    .fond-errant > i:nth-child(1) { translate: 10% -55% }
-    .fond-errant > i:nth-child(2) { translate: 110% -40% }
-    .fond-errant > i:nth-child(3) { translate: 60% -30% }
-    .fond-errant > i:nth-child(4) { translate: 170% -60% }
+    .fond-errant > i:nth-child(1) { translate: 0% -42% }
+    .fond-errant > i:nth-child(2) { translate: 2% -38% }
+    .fond-errant > i:nth-child(3) { translate: -2% -44% }
+    .fond-errant > i:nth-child(4) { translate: 3% -36% }
   }
 
   @media (max-width: 599px) {
+    .fond-errant { --fond-errant-opacite: 0.24 }
+    :root[data-theme='sombre'] .fond-errant { --fond-errant-opacite: 0.22 }
     .page { padding: 24px 14px 48px }
     .entete h1 { font-size: 1.375rem }
     .composer-bar { gap: 6px }
@@ -424,8 +427,9 @@
       <li><strong>Quatre disques flous</strong> au lieu des huit nappes livrées, chacun avec un trajet de 5 à 6 étapes (translation et échelle) sur <strong>23, 29, 37 et 43 s</strong>. Les départs sont décalés par des délais négatifs : les quatre ne se retrouvent jamais dans la même position.</li>
       <li><code>ease-in-out</code> entre les étapes, comme dans le document : la tache ralentit à chaque point puis repart, ce qui donne la dérive. Les durées n'ont pas de multiple commun.</li>
       <li><strong>La douceur est un dégradé radial</strong> à quatre arrêts, à la place du <code>filter: blur(2.4rem)</code> du document : même fondu, sans filtrer une couche à chaque image (16,7 ms par image mesurés, animations en cours).</li>
-      <li><strong>Tailles et courses ramenées à la barre</strong> : disques de 150 à 172 % de la hauteur du champ, courses de −22 à 110 % de la largeur d'une tache. Le document va de −40 à 200 %, cadré sur une carte plus haute ; ici le champ se vidait la moitié du temps.</li>
-      <li>Opacité <strong>0,34 en clair et 0,30 en sombre</strong> (document : 0,22 et 0,26), tenue pour que les taches se voient sur du blanc. Mesuré sur cinq phases du cycle : texte saisi <strong>≥ 9:1</strong>, texte indicatif <strong>≥ 6:1</strong>, dans les deux thèmes.</li>
+      <li><strong>Disques entremêlés</strong> : tailles de 240 à 290 % de la hauteur du champ, bases à 2, 22, 42 et 62 % de la largeur. Sur treize phases du cycle, deux disques voisins se chevauchent toujours (de 52 à 200 px dans une barre de 1000 px) : les quatre teintes se fondent en une nappe continue au lieu de se disperser.</li>
+      <li><strong>Courses ramenées à la barre</strong> : ±12 % de la largeur d'un disque à l'horizontale, de −54 à −24 % de sa hauteur à la verticale, pour que les disques passent l'un au-dessus de l'autre sans sortir du champ. Le document va de −40 à 200 %, cadré sur une carte plus haute.</li>
+      <li>Opacité <strong>0,34 en clair et 0,30 en sombre</strong> (document : 0,22 et 0,26), tenue pour que les taches se voient sur du blanc ; sous 599 px elle descend à <strong>0,24 et 0,22</strong>, car les disques, dimensionnés par la hauteur, y couvrent presque toute la barre. Relevé sur cinq phases du cycle, dans les deux thèmes : texte saisi <strong>≥ 8,6:1</strong>, texte indicatif <strong>≥ 5,5:1</strong> sur ordinateur et <strong>≥ 4,6:1</strong> en 390 px.</li>
       <li>Sans mouvement (<code>prefers-reduced-motion</code>), chaque disque est posé à une place fixe, comme le prévoit le document.</li>
     </ul>
   </section>
