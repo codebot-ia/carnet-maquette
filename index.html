@@ -158,10 +158,10 @@
     will-change: translate, scale;
     background: radial-gradient(closest-side at 50% 50%, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 40%, color-mix(in srgb, var(--c) 20%, transparent) 66%, transparent 86%);
   }
-  .fond-errant > i:nth-child(1) { --c: var(--bleu);    --h: 250%; left: 2%;  animation: fond-errant-a 23s ease-in-out infinite }
-  .fond-errant > i:nth-child(2) { --c: var(--violet);  --h: 270%; left: 22%; animation: fond-errant-b 29s ease-in-out -7s infinite }
-  .fond-errant > i:nth-child(3) { --c: var(--rouge);   --h: 240%; left: 42%; animation: fond-errant-c 37s ease-in-out -19s infinite }
-  .fond-errant > i:nth-child(4) { --c: var(--sarcelle); --h: 290%; left: 62%; animation: fond-errant-d 43s ease-in-out -31s infinite }
+  .fond-errant > i:nth-child(1) { --c: var(--bleu);    --h: 450%; left: 2%;  animation: fond-errant-a 23s ease-in-out infinite }
+  .fond-errant > i:nth-child(2) { --c: var(--violet);  --h: 470%; left: 22%; animation: fond-errant-b 29s ease-in-out -7s infinite }
+  .fond-errant > i:nth-child(3) { --c: var(--rouge);   --h: 440%; left: 42%; animation: fond-errant-c 37s ease-in-out -19s infinite }
+  .fond-errant > i:nth-child(4) { --c: var(--sarcelle); --h: 490%; left: 62%; animation: fond-errant-d 43s ease-in-out -31s infinite }
 
   @keyframes fond-errant-a {
     0% { translate: -12% -46%; scale: 1.00 }
@@ -350,6 +350,10 @@
   @media (max-width: 599px) {
     .fond-errant { --fond-errant-opacite: 0.24 }
     :root[data-theme='sombre'] .fond-errant { --fond-errant-opacite: 0.22 }
+    .fond-errant > i:nth-child(1) { --h: 250% }
+    .fond-errant > i:nth-child(2) { --h: 270% }
+    .fond-errant > i:nth-child(3) { --h: 240% }
+    .fond-errant > i:nth-child(4) { --h: 290% }
     .page { padding: 24px 14px 48px }
     .entete h1 { font-size: 1.375rem }
     .composer-bar { gap: 6px }
@@ -427,9 +431,9 @@
       <li><strong>Quatre disques flous</strong> au lieu des huit nappes livrées, chacun avec un trajet de 5 à 6 étapes (translation et échelle) sur <strong>23, 29, 37 et 43 s</strong>. Les départs sont décalés par des délais négatifs : les quatre ne se retrouvent jamais dans la même position.</li>
       <li><code>ease-in-out</code> entre les étapes, comme dans le document : la tache ralentit à chaque point puis repart, ce qui donne la dérive. Les durées n'ont pas de multiple commun.</li>
       <li><strong>La douceur est un dégradé radial</strong> à quatre arrêts, à la place du <code>filter: blur(2.4rem)</code> du document : même fondu, sans filtrer une couche à chaque image (16,7 ms par image mesurés, animations en cours).</li>
-      <li><strong>Disques entremêlés</strong> : tailles de 240 à 290 % de la hauteur du champ, bases à 2, 22, 42 et 62 % de la largeur. Sur treize phases du cycle, deux disques voisins se chevauchent toujours (de 52 à 200 px dans une barre de 1000 px) : les quatre teintes se fondent en une nappe continue au lieu de se disperser.</li>
+      <li><strong>Disques entremêlés</strong> : tailles de 440 à 490 % de la hauteur du champ (240 à 290 % sous 599 px), bases à 2, 22, 42 et 62 % de la largeur. Sur treize phases du cycle, deux disques voisins se chevauchent toujours (de 258 à 499 px dans une barre de 1000 px) : les quatre teintes se fondent en une nappe continue au lieu de se disperser.</li>
       <li><strong>Courses ramenées à la barre</strong> : ±12 % de la largeur d'un disque à l'horizontale, de −54 à −24 % de sa hauteur à la verticale, pour que les disques passent l'un au-dessus de l'autre sans sortir du champ. Le document va de −40 à 200 %, cadré sur une carte plus haute.</li>
-      <li>Opacité <strong>0,34 en clair et 0,30 en sombre</strong> (document : 0,22 et 0,26), tenue pour que les taches se voient sur du blanc ; sous 599 px elle descend à <strong>0,24 et 0,22</strong>, car les disques, dimensionnés par la hauteur, y couvrent presque toute la barre. Relevé sur cinq phases du cycle, dans les deux thèmes : texte saisi <strong>≥ 8,6:1</strong>, texte indicatif <strong>≥ 5,5:1</strong> sur ordinateur et <strong>≥ 4,6:1</strong> en 390 px.</li>
+      <li>Opacité <strong>0,34 en clair et 0,30 en sombre</strong> (document : 0,22 et 0,26), tenue pour que les taches se voient sur du blanc ; sous 599 px elle descend à <strong>0,24 et 0,22</strong>, car les disques, dimensionnés par la hauteur, y couvrent presque toute la barre. Relevé sur cinq phases du cycle, dans les deux thèmes : texte saisi <strong>≥ 8,6:1</strong>, texte indicatif <strong>≥ 4,8:1</strong> sur ordinateur et <strong>≥ 4,6:1</strong> en 390 px.</li>
       <li>Sans mouvement (<code>prefers-reduced-motion</code>), chaque disque est posé à une place fixe, comme le prévoit le document.</li>
     </ul>
   </section>
