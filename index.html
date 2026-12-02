@@ -359,7 +359,33 @@ dialog.boite::backdrop { background: var(--scrim) }
 .teinte[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pc) }
 .erreur { font-size: .8125rem; color: var(--danger) }
 
-/* ---------- Idées en vrac ---------- */
+/* ---------- Idées ---------- */
+.idees { display: flex; flex-wrap: wrap; gap: 8px }
+.idee-pastille {
+  appearance: none; display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 7px 13px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  color: var(--text); font: inherit; font-size: .875rem; cursor: pointer; text-align: left;
+  transition: border-color 140ms var(--ease), background 140ms var(--ease);
+}
+.idee-pastille::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--pc); flex: 0 0 auto }
+.idee-pastille:hover { border-color: var(--border-strong); background: var(--hover) }
+.idee-pastille:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.idee-ligne {
+  appearance: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px;
+  padding: 9px 15px; background: none; border: 0; border-top: 1px solid var(--border); cursor: pointer; text-align: left; font: inherit;
+}
+.idee-ligne:first-child { border-top: 0 }
+.idee-ligne:hover { background: var(--hover) }
+.idee-ligne .mot {
+  font-size: .6875rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text-soft);
+  background: var(--surface-3); padding: 2px 7px; border-radius: 999px; flex: 0 0 auto;
+}
+.idee-ligne .texte { font-size: .9375rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.puces-idees { font-family: var(--mono); font-size: .6875rem; color: var(--text-soft); white-space: nowrap }
+.seg-nature { flex: 0 0 auto }
+.seg-nature button { padding: 4px 9px; font-size: .75rem }
+
+/* ---------- Boîte d'entrée ---------- */
 .maquette-legende { flex: 1 0 100%; margin: 0; font-size: .8125rem; color: var(--text-muted) }
 .note-ligne.avec-ranger { grid-template-columns: 34px 1fr auto auto 118px }
 .ranger {
@@ -374,8 +400,9 @@ dialog.boite::backdrop { background: var(--scrim) }
 }
 @media (max-width: 599px) {
   .sep-parcours { display: none }
-  #seg-parcours { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none }
-  #seg-parcours button { white-space: nowrap }
+  .projet-meta .sep { display: none }
+  #seg-idees { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none }
+  #seg-idees button { white-space: nowrap }
   .seg .plein { display: none }
   .seg .court { display: inline }
   .note-ligne.avec-ranger { grid-template-columns: 30px 1fr auto auto; row-gap: 6px }
@@ -447,11 +474,15 @@ dialog.boite::backdrop { background: var(--scrim) }
           <button type="button" data-vue="chronologie" aria-pressed="false">Chronologie</button>
         </div>
         <span class="sep-parcours">·</span>
-        <span>Idées en vrac</span>
-        <div class="seg" id="seg-parcours" role="group" aria-label="Parcours des idées en vrac">
-          <button type="button" data-parcours="boite" aria-pressed="true"><span class="plein">Boîte à part</span><span class="court">Boîte</span></button>
-          <button type="button" data-parcours="fourre" aria-pressed="false"><span class="plein">Projet fourre-tout</span><span class="court">Fourre-tout</span></button>
-          <button type="button" data-parcours="projet" aria-pressed="false"><span class="plein">Un projet par idée</span><span class="court">Par idée</span></button>
+        <span>Idées</span>
+        <div class="seg" id="seg-idees" role="group" aria-label="Où vivent les idées">
+          <button type="button" data-idees="projet" aria-pressed="true"><span class="plein">Dans le projet</span><span class="court">Projet</span></button>
+          <button type="button" data-idees="boite" aria-pressed="false"><span class="plein">Projet + boîte</span><span class="court">+ boîte</span></button>
+          <button type="button" data-idees="mele" aria-pressed="false"><span class="plein">Tout mêlé (aujourd’hui)</span><span class="court">Mêlé</span></button>
+        </div>
+        <div class="seg" id="seg-apparence-idees" role="group" aria-label="Forme des idées">
+          <button type="button" data-idees-vue="pastilles" aria-pressed="true">Pastilles</button>
+          <button type="button" data-idees-vue="lignes" aria-pressed="false">Lignes</button>
         </div>
         <p class="maquette-legende" id="legende-parcours"></p>
       </div>
@@ -496,7 +527,7 @@ const ic = (nom, taille = 20) => `<svg viewBox="0 0 24 24" width="${taille}" hei
 
 const TEINTES = ['clay', 'ochre', 'moss', 'teal', 'slate', 'plum', 'rose', 'stone']
 const PRIORITES = ['haute', 'moyenne', 'basse']
-const SEED = [{"id": "noel", "nom": "Noël 2026", "couleur": "clay", "echeance": "2026-12-25", "notes": [{"id": "n1", "titre": "Lister les cadeaux par personne", "corps": "Maman, Papa, Léa, les grands-parents. Une ligne par personne, on barre au fur et à mesure.", "echeance": "2026-11-23", "priorite": "haute", "fait": true}, {"id": "n2", "titre": "Idée pour Maman : un livre de cuisine", "corps": "Le grand livre des pâtes, vu à la librairie de la place.", "echeance": "2026-11-28", "priorite": "moyenne", "fait": true}, {"id": "n3", "titre": "Idée pour Papa : une lampe d’atelier", "corps": "La même que celle de l’atelier, en plus petit pour le garage.", "echeance": "2026-12-08", "priorite": "moyenne", "fait": false}, {"id": "n4", "titre": "Commander les livres", "corps": "Commander avant le 12 pour être livré à temps.", "echeance": "2026-12-12", "priorite": "haute", "fait": false}, {"id": "n5", "titre": "Réserver le train du 23", "corps": "", "echeance": "2026-12-09", "priorite": "haute", "fait": false}, {"id": "n6", "titre": "Idée pour Léa : un jeu de cartes", "corps": "", "echeance": null, "priorite": "basse", "fait": true}, {"id": "n7", "titre": "Préparer la table du réveillon", "corps": "Nappe, bougies, et sortir les verres du grenier.", "echeance": "2026-12-24", "priorite": "basse", "fait": false}]}, {"id": "lisbonne", "nom": "Voyage — Lisbonne", "couleur": "teal", "echeance": "2027-04-18", "notes": [{"id": "v1", "titre": "Choisir les dates", "corps": "Une semaine en avril, hors vacances scolaires.", "echeance": "2026-11-02", "priorite": "moyenne", "fait": true}, {"id": "v2", "titre": "Réserver les billets", "corps": "Comparer le train et l’avion ; l’avion est plus court depuis Metz.", "echeance": "2027-01-10", "priorite": "haute", "fait": false}, {"id": "v3", "titre": "Trouver un logement à Alfama", "corps": "", "echeance": "2027-02-01", "priorite": "moyenne", "fait": false}, {"id": "v4", "titre": "Lister les visites", "corps": "Belém, le château, le marché de Campo de Ourique.", "echeance": "2027-03-01", "priorite": "basse", "fait": false}, {"id": "v5", "titre": "Assurance voyage", "corps": "", "echeance": "2027-04-01", "priorite": "basse", "fait": false}, {"id": "v6", "titre": "Idée : cours de cuisine portugaise", "corps": "À chercher sur place plutôt qu’à réserver d’avance.", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "impots", "nom": "Impôts 2027", "couleur": "plum", "echeance": "2027-05-31", "notes": [{"id": "i1", "titre": "Rassembler les justificatifs", "corps": "Dons, frais de télétravail, travaux de l’appartement.", "echeance": "2027-04-15", "priorite": "moyenne", "fait": false}, {"id": "i2", "titre": "Vérifier la déclaration préremplie", "corps": "", "echeance": "2027-05-01", "priorite": "haute", "fait": false}, {"id": "i3", "titre": "Archiver l’avis d’imposition", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "genealogie", "nom": "Généalogie — livret de famille", "couleur": "moss", "echeance": "2027-06-30", "notes": [{"id": "g1", "titre": "Récupérer les actes de naissance", "corps": "Mairie de Montigny pour les trois dernières générations.", "echeance": "2027-03-20", "priorite": "moyenne", "fait": false}, {"id": "g2", "titre": "Numériser les photos de famille", "corps": "Le carton du grenier, à trier avec Maman.", "echeance": "2027-02-10", "priorite": "basse", "fait": false}, {"id": "g3", "titre": "Mettre en page le livret", "corps": "", "echeance": "2027-05-15", "priorite": "basse", "fait": false}, {"id": "g4", "titre": "Idée : offrir un exemplaire à chaque cousin", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "applis", "nom": "Idées d’applis", "couleur": "stone", "echeance": null, "notes": [{"id": "a1", "titre": "Un widget pour les promos U", "corps": "", "echeance": null, "priorite": "moyenne", "fait": true}, {"id": "a2", "titre": "Gestionnaire de prises", "corps": "", "echeance": null, "priorite": "basse", "fait": false}, {"id": "a3", "titre": "Lire les ordonnances à la voix", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "homelab", "nom": "Homelab", "couleur": "slate", "echeance": null, "notes": [{"id": "h1", "titre": "Sauvegarder les conteneurs", "corps": "", "echeance": null, "priorite": "haute", "fait": false}, {"id": "h2", "titre": "Réparer le disque du NAS", "corps": "", "echeance": null, "priorite": "moyenne", "fait": false}]}, {"id": "demenagement", "nom": "Déménagement du bureau", "couleur": "ochre", "echeance": "2026-10-23", "termine": true, "notes": [{"id": "d1", "titre": "Réserver le camion", "corps": "", "echeance": "2026-09-23", "priorite": "haute", "fait": true}, {"id": "d2", "titre": "Branché le réseau", "corps": "", "echeance": "2026-10-18", "priorite": "moyenne", "fait": true}]}]
+const SEED = [{"id": "noel", "nom": "Noël 2026", "couleur": "clay", "echeance": "2026-12-25", "notes": [{"id": "n1", "titre": "Lister les cadeaux par personne", "corps": "Maman, Papa, Léa, les grands-parents. Une ligne par personne, on barre au fur et à mesure.", "echeance": "2026-11-23", "priorite": "haute", "fait": true}, {"id": "n2", "titre": "Un livre de cuisine pour Maman ?", "corps": "Le grand livre des pâtes, vu à la librairie de la place.", "echeance": null, "priorite": "moyenne", "fait": false, "idee": true}, {"id": "n3", "titre": "Pour Papa : une lampe d’atelier ?", "corps": "La même que celle de l’atelier, en plus petit pour le garage.", "echeance": null, "priorite": "moyenne", "fait": false, "idee": true}, {"id": "n4", "titre": "Commander les livres", "corps": "Commander avant le 12 pour être livré à temps.", "echeance": "2026-12-12", "priorite": "haute", "fait": false}, {"id": "n5", "titre": "Réserver le train du 23", "corps": "", "echeance": "2026-12-09", "priorite": "haute", "fait": false}, {"id": "n6", "titre": "Un jeu de cartes pour Léa ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "n7", "titre": "Préparer la table du réveillon", "corps": "Nappe, bougies, et sortir les verres du grenier.", "echeance": "2026-12-24", "priorite": "basse", "fait": false}, {"id": "n8", "titre": "Pour Toto : on ne sait pas encore", "corps": "Une BD ? Il a déjà tout lu. À voir avec lui.", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "n9", "titre": "Chaussettes pour Titi ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "n10", "titre": "Acheter le coffret pour Tata à la librairie de la place", "corps": "Celui qu’elle a montré en novembre, en vitrine.", "echeance": "2026-12-15", "priorite": "haute", "fait": false}]}, {"id": "lisbonne", "nom": "Voyage — Lisbonne", "couleur": "teal", "echeance": "2027-04-18", "notes": [{"id": "v1", "titre": "Choisir les dates", "corps": "Une semaine en avril, hors vacances scolaires.", "echeance": "2026-11-02", "priorite": "moyenne", "fait": true}, {"id": "v2", "titre": "Réserver les billets", "corps": "Comparer le train et l’avion ; l’avion est plus court depuis Metz.", "echeance": "2027-01-10", "priorite": "haute", "fait": false}, {"id": "v3", "titre": "Trouver un logement à Alfama", "corps": "", "echeance": "2027-02-01", "priorite": "moyenne", "fait": false}, {"id": "v4", "titre": "Lister les visites", "corps": "Belém, le château, le marché de Campo de Ourique.", "echeance": "2027-03-01", "priorite": "basse", "fait": false}, {"id": "v5", "titre": "Assurance voyage", "corps": "", "echeance": "2027-04-01", "priorite": "basse", "fait": false}, {"id": "v6", "titre": "Un cours de cuisine portugaise ?", "corps": "À chercher sur place plutôt qu’à réserver d’avance.", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "v7", "titre": "Un resto de poisson à Alfama ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}]}, {"id": "impots", "nom": "Impôts 2027", "couleur": "plum", "echeance": "2027-05-31", "notes": [{"id": "i1", "titre": "Rassembler les justificatifs", "corps": "Dons, frais de télétravail, travaux de l’appartement.", "echeance": "2027-04-15", "priorite": "moyenne", "fait": false}, {"id": "i2", "titre": "Vérifier la déclaration préremplie", "corps": "", "echeance": "2027-05-01", "priorite": "haute", "fait": false}, {"id": "i3", "titre": "Archiver l’avis d’imposition", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "genealogie", "nom": "Généalogie — livret de famille", "couleur": "moss", "echeance": "2027-06-30", "notes": [{"id": "g1", "titre": "Récupérer les actes de naissance", "corps": "Mairie de Montigny pour les trois dernières générations.", "echeance": "2027-03-20", "priorite": "moyenne", "fait": false}, {"id": "g2", "titre": "Numériser les photos de famille", "corps": "Le carton du grenier, à trier avec Maman.", "echeance": "2027-02-10", "priorite": "basse", "fait": false}, {"id": "g3", "titre": "Mettre en page le livret", "corps": "", "echeance": "2027-05-15", "priorite": "basse", "fait": false}, {"id": "g4", "titre": "Offrir un exemplaire à chaque cousin ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}]}, {"id": "applis", "nom": "Idées d’applis", "couleur": "stone", "echeance": null, "notes": [{"id": "a1", "titre": "Un widget pour les promos U", "corps": "", "echeance": null, "priorite": "moyenne", "fait": true}, {"id": "a2", "titre": "Gestionnaire de prises", "corps": "", "echeance": null, "priorite": "basse", "fait": false}, {"id": "a3", "titre": "Lire les ordonnances à la voix", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "homelab", "nom": "Homelab", "couleur": "slate", "echeance": null, "notes": [{"id": "h1", "titre": "Sauvegarder les conteneurs", "corps": "", "echeance": null, "priorite": "haute", "fait": false}, {"id": "h2", "titre": "Réparer le disque du NAS", "corps": "", "echeance": null, "priorite": "moyenne", "fait": false}]}, {"id": "demenagement", "nom": "Déménagement du bureau", "couleur": "ochre", "echeance": "2026-10-23", "termine": true, "notes": [{"id": "d1", "titre": "Réserver le camion", "corps": "", "echeance": "2026-09-23", "priorite": "haute", "fait": true}, {"id": "d2", "titre": "Branché le réseau", "corps": "", "echeance": "2026-10-18", "priorite": "moyenne", "fait": true}]}]
 const CLE = 'carnet-maquette.projets.v1'
 const CLE_VRAC = 'carnet-maquette.vrac.v1'
 const SEED_VRAC = [
@@ -510,7 +541,8 @@ const etat = {
   projets: [],
   vrac: [],
   vue: localStorage.getItem('carnet-maquette.vue') || 'cartes',
-  parcours: localStorage.getItem('carnet-maquette.parcours') || 'boite',
+  idees: localStorage.getItem('carnet-maquette.idees') || 'projet',
+  apparenceIdees: localStorage.getItem('carnet-maquette.idees-apparence') || 'pastilles',
   apparence: localStorage.getItem('carnet-maquette.apparence') || 'clair',
   page: 'liste',
   projetId: null,
@@ -553,18 +585,19 @@ const echeanceTexte = (iso) => {
   return 'J+' + Math.abs(n)
 }
 const PROJET_FOURRE = 'vrac'
-const projetFourre = () => ({ id: PROJET_FOURRE, nom: 'Idées en vrac', couleur: 'stone', echeance: null, termine: false, fourreTout: true, notes: etat.vrac })
-const vracCommeProjets = () => etat.vrac.map((n) => ({ id: 'vrac:' + n.id, nom: n.titre, couleur: 'stone', echeance: n.echeance, termine: false, fourreTout: true, notes: [n] }))
-const listeProjets = () => (etat.parcours === 'fourre' ? [...etat.projets, projetFourre()] : etat.parcours === 'projet' ? [...etat.projets, ...vracCommeProjets()] : etat.projets)
-const projet = (id) => listeProjets().find((p) => p.id === id)
-const ouvertes = (p) => p.notes.filter((n) => !n.fait)
-const faites = (p) => p.notes.filter((n) => n.fait)
+const separees = () => etat.idees !== 'mele'
+const estIdee = (n) => Boolean(n.idee) && separees()
+const etapes = (p) => p.notes.filter((n) => !estIdee(n))
+const idees = (p) => p.notes.filter(estIdee)
+const projet = (id) => etat.projets.find((p) => p.id === id)
+const ouvertes = (p) => etapes(p).filter((n) => !n.fait)
+const faites = (p) => etapes(p).filter((n) => n.fait)
 const prochaine = (p) => ouvertes(p).filter((n) => n.echeance).sort((a, b) => a.echeance.localeCompare(b.echeance))[0] || null
-const pourcentage = (p) => (p.notes.length ? Math.round((faites(p).length / p.notes.length) * 100) : 0)
-const actifs = () => listeProjets().filter((p) => !p.termine)
+const pourcentage = (p) => (etapes(p).length ? Math.round((faites(p).length / etapes(p).length) * 100) : 0)
+const actifs = () => etat.projets.filter((p) => !p.termine)
 const dates = () => actifs().filter((p) => p.echeance).sort((a, b) => a.echeance.localeCompare(b.echeance))
 const sansDate = () => actifs().filter((p) => !p.echeance)
-const termines = () => listeProjets().filter((p) => p.termine)
+const termines = () => etat.projets.filter((p) => p.termine)
 
 const pilule = (iso) => {
   if (!iso) return ''
@@ -575,22 +608,23 @@ const pilule = (iso) => {
 
 const carteProjet = (p) => {
   const nx = prochaine(p)
-  const total = p.notes.length
+  const total = etapes(p).length
   const fait = faites(p).length
+  const nbIdees = idees(p).length
   return `<a class="carte-projet" href="#/p/${p.id}" data-ouvrir="${p.id}" data-couleur="${p.couleur}">
     <span class="carte-tete"><span class="pastille"></span><h3>${p.nom}</h3>
       <span class="horizon">${p.echeance ? `<span class="date">${dateFr(p.echeance, true)}</span>${pilule(p.echeance)}` : ''}</span>
     </span>
-    <span class="progres"><span class="barre"><span style="width:${pourcentage(p)}%"></span></span><span class="compte-etapes">${fait}/${total}</span></span>
+    <span class="progres"><span class="barre"><span style="width:${pourcentage(p)}%"></span></span><span class="compte-etapes">${fait}/${total}</span>${nbIdees ? `<span class="puces-idees">· ${nbIdees} idée${nbIdees > 1 ? 's' : ''}</span>` : ''}</span>
     <span class="prochaine${nx ? '' : ' vide'}">${nx
       ? `<span class="libelle">Suivant</span><span class="titre-note">${nx.titre}</span><span class="quand">${dateFr(nx.echeance, true)}</span>`
-      : (total ? `Tout est fait${total ? '' : ''}` : 'Aucune note pour l’instant')}</span>
+      : (total ? 'Tout est fait' : 'Aucune étape pour l’instant')}</span>
   </a>`
 }
 
 const ligneProjet = (p) => `<button type="button" class="ligne" data-ouvrir="${p.id}" data-couleur="${p.couleur}">
     <span class="pastille"></span><span class="nom">${p.nom}</span>
-    <span class="resume">${p.notes.length} note${p.notes.length > 1 ? 's' : ''} · ${ouvertes(p).length} à faire</span>
+    <span class="resume">${etapes(p).length} étape${etapes(p).length > 1 ? 's' : ''}${idees(p).length ? ` · ${idees(p).length} idée${idees(p).length > 1 ? 's' : ''}` : ''}</span>
     ${ic('fleche', 16)}
   </button>`
 
@@ -619,7 +653,7 @@ const vueListe = () => {
     ${section('Dans les 30 jours', bientot, 'l’échéance approche')}
     ${section('Plus tard', plusTard, 'triés par échéance')}
     ${libres.length ? `<section class="section">
-      <div class="section-tete"><h2>Sans échéance</h2><span class="compte">${libres.length}</span><span class="note">des listes de notes, comme aujourd’hui</span></div>
+      <div class="section-tete"><h2>Sans échéance</h2><span class="compte">${libres.length}</span><span class="note">sans date, rien ne presse</span></div>
       <div class="lignes">${libres.map(ligneProjet).join('')}</div>
     </section>` : ''}
     ${groupeTermines() ? `<section class="section">${groupeTermines()}</section>` : ''}
@@ -653,37 +687,37 @@ const vueChronologie = () => {
 
 /* ---------- Idées en vrac : trois parcours ---------- */
 const LEGENDES = {
-  boite: 'La saisie de l’accueil ne demande aucun projet : l’idée tombe dans « En vrac » et se range d’un geste.',
-  fourre: 'Aucun changement de modèle : « Idées en vrac » est un projet ordinaire, posé dans « Sans échéance ».',
-  projet: 'Pas de vrac du tout : chaque idée notée devient un projet d’une ligne, dans « Sans échéance ».',
+  projet: 'Les idées vivent dans leur projet, à côté des étapes : sans échéance, hors de l’avancement, et rien à ranger ailleurs.',
+  boite: 'Comme « Dans le projet », plus une boîte d’entrée pour une idée qui n’a pas encore de projet.',
+  mele: 'Aujourd’hui : une seule liste. Les idées comptent comme des étapes et se noient dedans.',
 }
 
 const CONCEPTIONS = {
-  boite: {
-    titre: 'Boîte à part',
-    geste: 'Je note une idée : elle entre dans « En vrac », sans choisir de projet.',
-    suite: 'Je la range d’un geste dans un projet, où elle devient une étape — ou j’en fais un projet.',
-    cout: 'Une note peut exister sans projet : colonne d’échéance vide, notes existantes intactes.',
-    risque: 'Une boîte qu’on ne vide jamais ; le compteur la rend visible, il ne la vide pas.',
-  },
-  fourre: {
-    titre: 'Projet fourre-tout',
-    geste: 'Je note une idée : elle va dans « Idées en vrac », un projet comme les autres.',
-    suite: 'Pour l’affecter, je déplace la note vers un autre projet — un geste de plus qu’aujourd’hui.',
-    cout: 'Rien en base, aucun champ nouveau.',
-    risque: 'Le projet grossit à soixante notes sans jamais d’échéance : rien ne dit quand s’en occuper.',
-  },
   projet: {
-    titre: 'Un projet par idée',
-    geste: 'Je note une idée : elle crée un projet d’une ligne, sans échéance.',
-    suite: 'Pour la rattacher à un vrai projet, je déplace sa note dans un projet, puis je supprime le projet vide.',
-    cout: 'Rien en base non plus.',
-    risque: 'La liste des projets se peuple d’idées vagues, et « Sans échéance » devient le vrai foutoir.',
+    titre: 'Idées dans le projet',
+    geste: 'Je note « un resto de poisson à Alfama ? » : c’est une idée, elle rejoint les idées de Lisbonne, pas les étapes.',
+    suite: 'Le jour où c’est décidé, « En faire une étape » : elle passe dans les étapes, se date et compte dans l’avancement.',
+    cout: 'Un champ sur la note (idée / étape), « étape » par défaut : aucune note existante ne change de camp.',
+    risque: 'Une idée peut dormir des mois sans rappel — c’est le prix de ne pas la forcer en tâche.',
+  },
+  boite: {
+    titre: 'Idées dans le projet + boîte',
+    geste: 'Pareil pour les idées d’un projet ; et une idée sans projet entre dans « En vrac ».',
+    suite: 'Ranger la note dans un projet la fait rejoindre ses idées ; elle devient une étape quand elle est décidée.',
+    cout: 'Le champ idée/étape, plus un projet facultatif sur la note (colonne vide, notes existantes intactes).',
+    risque: 'Deux endroits où regarder : les idées du projet et la boîte, qu’il ne faut pas laisser pourrir.',
+  },
+  mele: {
+    titre: 'Tout mêlé (aujourd’hui)',
+    geste: 'Je note « un resto de poisson à Alfama ? » : elle entre dans la même liste que « Réserver les billets ».',
+    suite: 'Elle compte dans l’avancement et se perd entre les vraies étapes.',
+    cout: 'Rien du tout.',
+    risque: 'La barre ment : 2/9 alors que le voyage est à moitié prêt, et les idées encombrent.',
   },
 }
 
 const conception = () => {
-  const c = CONCEPTIONS[etat.parcours]
+  const c = CONCEPTIONS[etat.idees]
   return `<div class="conception">
     <h2>Ce que ce parcours change — ${c.titre}</h2>
     <ul>
@@ -704,14 +738,15 @@ const toast = (message) => {
 }
 
 const saisieAccueil = () => {
-  const p = etat.parcours
-  const invite = p === 'boite'
+  const p = etat.idees
+  const boite = p === 'boite'
+  const invite = boite
     ? 'Une idée en vrac — aucun projet à choisir'
-    : p === 'fourre' ? 'Une idée — dans « Idées en vrac » par défaut' : 'Une idée — elle devient un projet à elle'
-  const choix = p === 'fourre'
-    ? `<select id="accueil-projet" aria-label="Projet">${[`<option value="${PROJET_FOURRE}" selected>Idées en vrac</option>`, ...etat.projets.filter((x) => !x.termine).map((x) => `<option value="${x.id}">${x.nom}</option>`)].join('')}</select>`
-    : ''
-  const libelle = p === 'boite' ? 'Noter' : p === 'fourre' ? 'Ajouter' : 'Créer le projet'
+    : p === 'projet' ? 'Une idée — elle rejoint les idées du projet choisi' : 'Une note — ajoutée au projet choisi'
+  const choix = boite
+    ? ''
+    : `<select id="accueil-projet" aria-label="Projet">${etat.projets.filter((x) => !x.termine).map((x) => `<option value="${x.id}">${x.nom}</option>`).join('')}</select>`
+  const libelle = boite ? 'Noter' : p === 'projet' ? 'Noter l’idée' : 'Ajouter'
   return `<form class="saisie" id="saisie-accueil">
     <textarea id="accueil-texte" rows="1" placeholder="${invite}" aria-label="Nouvelle idée"></textarea>
     <div class="saisie-barre">${choix}<button type="submit" class="bouton principal pousse" style="min-height:32px">${libelle}</button></div>
@@ -743,21 +778,18 @@ const noterIdee = () => {
   const champ = document.getElementById('accueil-texte')
   const texte = champ.value.trim()
   if (!texte) return champ.focus()
-  if (etat.parcours === 'boite') {
-    etat.vrac.unshift(nouvelleNote(texte))
+  if (etat.idees === 'boite') {
+    etat.vrac.unshift({ ...nouvelleNote(texte), idee: true })
     enregistrer(); rendre()
     toast('Ajouté à En vrac — à ranger quand tu veux')
-  } else if (etat.parcours === 'fourre') {
-    const cible = document.getElementById('accueil-projet').value
-    const dest = cible === PROJET_FOURRE ? etat.vrac : projet(cible).notes
-    dest.unshift(nouvelleNote(texte))
-    enregistrer(); rendre()
-    toast('Ajouté à ' + (cible === PROJET_FOURRE ? 'Idées en vrac' : projet(cible).nom))
-  } else {
-    etat.projets.unshift({ id: 'p' + Date.now(), nom: texte, couleur: 'stone', echeance: null, notes: [] })
-    enregistrer(); rendre()
-    toast('Projet créé — ouvre-le pour lui donner des étapes')
+    return
   }
+  const cible = projet(document.getElementById('accueil-projet').value)
+  if (!cible) return
+  const idee = etat.idees === 'projet'
+  cible.notes.unshift({ ...nouvelleNote(texte), ...(idee ? { idee: true } : {}) })
+  enregistrer(); rendre()
+  toast((idee ? 'Idée ajoutée à ' : 'Note ajoutée à ') + cible.nom)
 }
 
 const ligneVrac = (n) => `<div class="note-ligne avec-ranger" data-fait="${n.fait}">
@@ -800,12 +832,12 @@ const brancherBoite = () => {
 
 /* ---------- Fiche ---------- */
 const optionsProjet = (courant) => [
-  ...(etat.parcours === 'projet' ? [] : [`<option value="${PROJET_FOURRE}"${courant === PROJET_FOURRE ? ' selected' : ''}>En vrac</option>`]),
+  ...(etat.idees === 'boite' ? [`<option value="${PROJET_FOURRE}"${courant === PROJET_FOURRE ? ' selected' : ''}>En vrac</option>`] : []),
   ...etat.projets.filter((p) => !p.termine).map((p) => `<option value="${p.id}"${courant === p.id ? ' selected' : ''}>${p.nom}</option>`),
 ].join('')
 
 const projetDe = (n) => {
-  if (etat.vrac.includes(n)) return etat.parcours === 'projet' ? '' : PROJET_FOURRE
+  if (etat.vrac.includes(n)) return PROJET_FOURRE
   const p = etat.projets.find((x) => x.notes.includes(n))
   return p ? p.id : ''
 }
@@ -817,9 +849,16 @@ const ligneNote = (n, projetId) => `<div class="note-ligne" data-fait="${n.fait}
     <span class="prio" data-p="${n.priorite}" title="Priorité ${n.priorite}"></span>
   </div>`
 
+let natureSaisie = 'etape'
+
+const ligneIdee = (n) => etat.apparenceIdees === 'pastilles'
+  ? `<button type="button" class="idee-pastille" data-idee="${n.id}" ${n.corps ? `title="${n.corps.replace(/"/g, '&quot;')}"` : ''}>${n.titre}</button>`
+  : `<button type="button" class="idee-ligne" data-idee="${n.id}"><span class="mot">idée</span><span class="texte">${n.titre}</span></button>`
+
 const vueProjet = (p) => {
-  const total = p.notes.length
+  const total = etapes(p).length
   const fait = faites(p).length
+  const listeIdees = idees(p)
   const aFaire = ouvertes(p).sort((a, b) => {
     if (!a.echeance && !b.echeance) return 0
     if (!a.echeance) return 1
@@ -832,19 +871,24 @@ const vueProjet = (p) => {
     <div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <h1 style="font-size:1.75rem;display:flex;align-items:center;gap:11px;min-width:0"><span class="pastille" style="width:11px;height:11px"></span>${p.nom}</h1>
-        ${p.fourreTout ? '' : `<button type="button" class="bouton discret" id="regler-projet" style="margin-left:auto">Réglages</button>`}
+        <button type="button" class="bouton discret" id="regler-projet" style="margin-left:auto">Réglages</button>
       </div>
       <div class="projet-meta">
         ${p.echeance ? `<span>Échéance <span class="mono">${dateFr(p.echeance)}</span></span><span class="sep">·</span>${pilule(p.echeance)}<span class="sep">·</span>` : `<span>Sans échéance</span><span class="sep">·</span>`}
-        <span><span class="mono">${fait}/${total}</span> notes faites</span>
+        <span><span class="mono">${fait}/${total}</span> étapes faites</span>
+        ${listeIdees.length ? `<span class="sep">·</span><span><span class="mono">${listeIdees.length}</span> idée${listeIdees.length > 1 ? 's' : ''}</span>` : ''}
       </div>
     </div>
     <div class="projet-progres"><span class="barre" style="height:8px"><span style="width:${pourcentage(p)}%"></span></span></div>
   </div>
   <form class="saisie" id="saisie" style="margin-top:6px">
-    <textarea id="saisie-texte" rows="1" placeholder="Ajouter une note à ce projet…" aria-label="Nouvelle note"></textarea>
+    <textarea id="saisie-texte" rows="1" placeholder="${separees() && natureSaisie === 'idee' ? 'Une idée pour ce projet — pas encore une étape…' : 'Ajouter une étape à ce projet…'}" aria-label="Nouvelle note"></textarea>
     <div class="saisie-barre">
-      <label class="champ-date">${ic('calendrier', 16)}<input type="date" id="saisie-date" aria-label="Échéance"></label>
+      ${separees() ? `<div class="seg seg-nature" role="group" aria-label="Nature de la note">
+        <button type="button" data-nature="etape" aria-pressed="${natureSaisie === 'etape'}">Étape</button>
+        <button type="button" data-nature="idee" aria-pressed="${natureSaisie === 'idee'}">Idée</button>
+      </div>` : ''}
+      <label class="champ-date"${separees() && natureSaisie === 'idee' ? ' hidden' : ''}>${ic('calendrier', 16)}<input type="date" id="saisie-date" aria-label="Échéance"></label>
       <select id="saisie-prio" aria-label="Priorité">
         <option value="aucune">Sans priorité</option><option value="basse">Basse</option><option value="moyenne">Moyenne</option><option value="haute">Haute</option>
       </select>
@@ -853,9 +897,15 @@ const vueProjet = (p) => {
   </form>
   <div style="display:grid;gap:20px">
     <section class="section">
-      <div class="section-tete"><h2>À faire</h2><span class="compte">${aFaire.length}</span><span class="note">par échéance</span></div>
-      ${aFaire.length ? `<div class="notes">${aFaire.map((n) => ligneNote(n, p.id)).join('')}</div>` : `<p class="aide">Toutes les notes sont faites.</p>`}
+      <div class="section-tete"><h2>Étapes</h2><span class="compte">${aFaire.length}</span><span class="note">par échéance</span></div>
+      ${aFaire.length ? `<div class="notes">${aFaire.map((n) => ligneNote(n, p.id)).join('')}</div>` : `<p class="aide">${total ? 'Toutes les étapes sont faites.' : 'Aucune étape pour l’instant.'}</p>`}
     </section>
+    ${listeIdees.length ? `<section class="section">
+      <div class="section-tete"><h2>Idées</h2><span class="compte">${listeIdees.length}</span><span class="note">sans échéance, à mûrir</span></div>
+      ${etat.apparenceIdees === 'pastilles'
+        ? `<div class="idees">${listeIdees.map(ligneIdee).join('')}</div>`
+        : `<div class="notes">${listeIdees.map(ligneIdee).join('')}</div>`}
+    </section>` : ''}
     ${finies.length ? `<section class="section">
       <div class="section-tete"><h2>Faites</h2><span class="compte">${finies.length}</span>
         <button type="button" class="lien-discret" id="basculer-faites" style="margin-left:auto">${etat.faitesOuverts ? 'Masquer' : 'Afficher'}</button></div>
@@ -872,10 +922,9 @@ const rendre = () => {
   const l = lib()
   document.querySelectorAll('[data-lib-liste], [data-lib-liste2], [data-lib-liste3]').forEach((el) => (el.textContent = l.liste))
   document.getElementById('nav-total').textContent = actifs().length
-  document.getElementById('barre-maquette').hidden = etat.page === 'projet'
-  document.getElementById('legende-parcours').textContent = LEGENDES[etat.parcours]
+  document.getElementById('legende-parcours').textContent = LEGENDES[etat.idees]
 
-  if (etat.page === 'vrac' && etat.parcours !== 'boite') etat.page = 'liste'
+  if (etat.page === 'vrac' && etat.idees !== 'boite') etat.page = 'liste'
 
   if (etat.page === 'projet') {
     const p = projet(etat.projetId)
@@ -928,19 +977,29 @@ const brancherProjet = (p) => {
     enregistrer(); rendre()
   }))
   document.querySelectorAll('.note-ligne').forEach((el) => el.addEventListener('click', () => ouvrirNote(p, el.dataset.note)))
+  document.querySelectorAll('[data-nature]').forEach((b) => b.addEventListener('click', () => {
+    natureSaisie = b.dataset.nature
+    document.querySelectorAll('[data-nature]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.nature === natureSaisie)))
+    document.querySelector('#saisie .champ-date').hidden = natureSaisie === 'idee'
+    document.getElementById('saisie-texte').placeholder = natureSaisie === 'idee' ? 'Une idée pour ce projet — pas encore une étape…' : 'Ajouter une étape à ce projet…'
+    document.getElementById('saisie-texte').focus()
+  }))
+  document.querySelectorAll('[data-idee]').forEach((el) => el.addEventListener('click', () => ouvrirNote(p, el.dataset.idee)))
   const f = document.getElementById('saisie')
   f.addEventListener('submit', (e) => {
     e.preventDefault()
     const texte = document.getElementById('saisie-texte').value.trim()
     if (!texte) return document.getElementById('saisie-texte').focus()
     const prio = document.getElementById('saisie-prio').value
-    p.notes.push({
+    const idee = separees() && natureSaisie === 'idee'
+    p.notes.unshift({
       id: 'n' + Date.now(),
       titre: texte,
       corps: '',
-      echeance: document.getElementById('saisie-date').value || null,
+      echeance: idee ? null : (document.getElementById('saisie-date').value || null),
       priorite: prio === 'aucune' ? 'basse' : prio,
       fait: false,
+      ...(idee ? { idee: true } : {}),
     })
     enregistrer(); rendre()
   })
@@ -957,7 +1016,7 @@ const rendreCote = () => {
       <span class="pastille"></span><span class="grow">${p.nom}</span>${ouvertes(p).length ? `<span class="lien-nombre">${ouvertes(p).length}</span>` : ''}</a></li>`).join('')
   document.querySelectorAll('.nav-projet').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); allerProjet(el.dataset.id) }))
   const lien = document.getElementById('lien-vrac')
-  lien.hidden = etat.parcours !== 'boite'
+  lien.hidden = etat.idees !== 'boite'
   if (etat.page === 'vrac') lien.setAttribute('aria-current', 'page')
   else lien.removeAttribute('aria-current')
   document.getElementById('lien-vrac-nombre').textContent = etat.vrac.length || ''
@@ -1015,8 +1074,14 @@ const ouvrirNote = (p, id) => {
     toast(cible === PROJET_FOURRE ? 'Rangée dans En vrac' : 'Note rangée dans ' + (etat.projets.find((x) => x.id === cible)?.nom || 'un projet'))
   })
   const b = document.getElementById('detail-basculer')
-  b.textContent = n.fait ? 'Rouvrir' : 'Marquer faite'
-  b.onclick = () => { n.fait = !n.fait; enregistrer(); rendre(); ouvrirNote(p, id) }
+  const dansUnProjet = Boolean(projetDe(n)) && projetDe(n) !== PROJET_FOURRE
+  if (n.idee && dansUnProjet && separees()) {
+    b.textContent = 'En faire une étape'
+    b.onclick = () => { n.idee = false; n.fait = false; enregistrer(); fermerNote(); rendre(); toast('Passée en étape — plus qu’à la dater') }
+  } else {
+    b.textContent = n.fait ? 'Rouvrir' : 'Marquer faite'
+    b.onclick = () => { n.fait = !n.fait; enregistrer(); rendre(); ouvrirNote(p, id) }
+  }
 }
 
 const fermerNote = () => {
@@ -1080,14 +1145,22 @@ document.getElementById('apparence').addEventListener('click', () => {
   appliquerTheme()
 })
 
-document.querySelectorAll('#seg-parcours button').forEach((b) => b.addEventListener('click', () => {
-  etat.parcours = b.dataset.parcours
-  localStorage.setItem('carnet-maquette.parcours', etat.parcours)
-  document.querySelectorAll('#seg-parcours button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
-  if (etat.page === 'vrac' && etat.parcours !== 'boite') {
+const majSegIdees = () => { document.getElementById('seg-apparence-idees').hidden = etat.idees === 'mele' }
+document.querySelectorAll('#seg-idees button').forEach((b) => b.addEventListener('click', () => {
+  etat.idees = b.dataset.idees
+  localStorage.setItem('carnet-maquette.idees', etat.idees)
+  document.querySelectorAll('#seg-idees button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+  majSegIdees()
+  if (etat.page === 'vrac' && etat.idees !== 'boite') {
     etat.page = 'liste'
     history.replaceState({}, '', '#/')
   }
+  rendre()
+}))
+document.querySelectorAll('#seg-apparence-idees button').forEach((b) => b.addEventListener('click', () => {
+  etat.apparenceIdees = b.dataset.ideesVue
+  localStorage.setItem('carnet-maquette.idees-apparence', etat.apparenceIdees)
+  document.querySelectorAll('#seg-apparence-idees button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
   rendre()
 }))
 document.querySelectorAll('#seg-layout button').forEach((b) => b.addEventListener('click', () => {
@@ -1116,7 +1189,9 @@ document.addEventListener('keydown', (e) => {
 /* ---------- Démarrage ---------- */
 etat.projets = charger()
 etat.vrac = chargerVrac()
-document.querySelectorAll('#seg-parcours button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.parcours === etat.parcours)))
+document.querySelectorAll('#seg-idees button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.idees === etat.idees)))
+document.querySelectorAll('#seg-apparence-idees button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ideesVue === etat.apparenceIdees)))
+majSegIdees()
 document.querySelectorAll('#seg-layout button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.vue === etat.vue)))
 appliquerTheme()
 

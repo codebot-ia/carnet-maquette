@@ -17,18 +17,19 @@ La page montre :
 
 Le vocabulaire est tranché : **projet**, et la vue par défaut est en cartes.
 
-La barre « Maquette » fait varier le **parcours des idées en vrac** — la question restée ouverte :
-où dort une idée notée à la volée, qui n'a pas encore de projet ?
+La deuxième question ouverte est celle des **idées qui ne sont pas encore des étapes** : un cadeau
+encore flou, un resto qu'on verra sur place. La barre « Maquette » fait varier ce modèle :
 
-- **Boîte à part** : la saisie ne demande aucun projet, l'idée entre dans « En vrac », une ligne par
-  idée avec un sélecteur « Ranger… », et la note devient une étape du projet choisi. Modèle : une
-  note peut exister sans projet.
-- **Projet fourre-tout** : « Idées en vrac » est un projet ordinaire, posé dans « Sans échéance » ;
-  ranger, c'est déplacer la note vers un autre projet. Aucun changement de modèle.
-- **Un projet par idée** : pas de vrac du tout, chaque idée notée devient un projet d'une ligne.
+- **Dans le projet** (proposition) : la page d'un projet a deux zones. Les **étapes** se datent, se
+  cochent et comptent dans l'avancement ; les **idées** vivent dessous en pastilles, sans échéance et
+  hors de la barre. « En faire une étape » fait passer une idée dans les étapes le jour où c'est
+  décidé. Un champ sur la note (idée / étape), « étape » par défaut : aucune note existante ne bouge.
+- **Projet + boîte** : pareil, plus une boîte d'entrée pour une idée qui n'a pas encore de projet.
+- **Tout mêlé (aujourd'hui)** : une seule liste, les idées comptent comme des étapes. C'est ce que
+  la maquette propose de corriger.
 
-Chaque parcours s'essaie dans la page (saisie, rangement depuis la ligne ou depuis la fiche de la
-note), et son coût est écrit sous la vue.
+Une seconde bascule règle la **forme** des idées dans la page projet : pastilles (compact, posé) ou
+lignes (aligné sur les étapes).
 
 Les données sont fictives et le disent en pied de page. Ce dépôt ne contient que la maquette :
 après validation, l'implémentation se fait sur une branche du dépôt de l'application, et cette
