@@ -1,483 +1,901 @@
 <!doctype html>
 <html lang="fr" data-theme="clair">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fond de la saisie — maquette Carnet</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets à horizon — maquette Carnet</title>
+<meta name="description" content="Maquette : gestion de projets de plus long terme dans Carnet. Données d'exemple.">
+<meta name="theme-color" content="#eeeeea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)">
+<script>
+(() => {
+  const choix = localStorage.getItem('carnet-maquette.apparence') || 'clair'
+  const sombre = matchMedia('(prefers-color-scheme: dark)').matches
+  document.documentElement.dataset.theme = choix === 'auto' ? (sombre ? 'sombre' : 'clair') : choix
+})()
+</script>
+<link rel="preload" href="./polices/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face {
-    font-family: 'Host Grotesk Variable';
-    src: url('polices/host-grotesk-latin-wght-normal.woff2') format('woff2-variations');
-    font-weight: 100 900;
-    font-display: swap;
+@font-face {
+  font-family: 'Host Grotesk Variable';
+  src: url('polices/host-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('polices/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-display: swap; font-style: normal;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('polices/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500; font-display: swap; font-style: normal;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #eeeeea; --surface: #ffffff; --surface-2: #f5f5f1; --surface-3: #e9e9e3;
+  --cote: #e7e7e1; --border: #e4e4dd; --border-strong: #cdcdc3; --hover: #f7f7f3;
+  --text: #14161a; --text-muted: #4d545e; --text-soft: #6b7280;
+  --accent: #2560e0; --accent-soft: #eef3fd; --accent-line: #d7e2fa;
+  --danger: #b42318; --danger-soft: #fbeceb;
+  --success: #157347; --success-soft: #eaf5ef;
+  --warning: #a2620a; --warning-soft: #fdf5e8;
+  --shadow-1: 0 1px 2px rgb(20 22 26 / .05), 0 1px 1px rgb(20 22 26 / .03);
+  --shadow-3: 0 24px 64px -20px rgb(20 22 26 / .28), 0 2px 8px rgb(20 22 26 / .06);
+  --scrim: rgb(14 16 20 / .3);
+  --r-sm: 8px; --r-md: 11px; --r-lg: 14px;
+  --font: 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+:root[data-theme='sombre'] {
+  color-scheme: dark;
+  --bg: #101216; --surface: #181b21; --surface-2: #1f232a; --surface-3: #272c34;
+  --cote: #14171c; --border: #2a2f37; --border-strong: #3b424c; --hover: #1e222a;
+  --text: #eef0f4; --text-muted: #aeb5c0; --text-soft: #8d95a1;
+  --accent: #6d97f5; --accent-soft: #1c2740; --accent-line: #2b3c5e;
+  --danger: #e0705f; --danger-soft: #2a1614;
+  --success: #5cc78f; --success-soft: #152a20;
+  --warning: #e0aa4d; --warning-soft: #2a2418;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-3: 0 30px 70px -24px rgb(0 0 0 / .8), 0 2px 8px rgb(0 0 0 / .4);
+  --scrim: rgb(0 0 0 / .55);
+}
+[data-couleur='clay'] { --pc: #b35634 }
+[data-couleur='ochre'] { --pc: #b8862a }
+[data-couleur='moss'] { --pc: #6d8339 }
+[data-couleur='teal'] { --pc: #2f7f76 }
+[data-couleur='slate'] { --pc: #4f6f8f }
+[data-couleur='plum'] { --pc: #7d5a86 }
+[data-couleur='rose'] { --pc: #b85a76 }
+[data-couleur='stone'] { --pc: #8a8477 }
+:root[data-theme='sombre'] [data-couleur='clay'] { --pc: #d1795a }
+:root[data-theme='sombre'] [data-couleur='ochre'] { --pc: #cf9d4a }
+:root[data-theme='sombre'] [data-couleur='moss'] { --pc: #94ab5e }
+:root[data-theme='sombre'] [data-couleur='teal'] { --pc: #57b3a8 }
+:root[data-theme='sombre'] [data-couleur='slate'] { --pc: #7e9cbb }
+:root[data-theme='sombre'] [data-couleur='plum'] { --pc: #a583ad }
+:root[data-theme='sombre'] [data-couleur='rose'] { --pc: #cc7f98 }
+:root[data-theme='sombre'] [data-couleur='stone'] { --pc: #a8a294 }
+
+*, *::before, *::after { box-sizing: border-box }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 1rem/1.55 var(--font); font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul { margin: 0 }
+ul { list-style: none; padding: 0 }
+a { color: inherit; text-decoration: none }
+button { font: inherit; color: inherit }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums }
+.saut { position: absolute; left: -9999px }
+
+.app { display: flex; min-height: 100vh; align-items: stretch }
+
+/* ---------- Colonne de gauche ---------- */
+.cote {
+  width: 258px; flex: 0 0 258px; position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--cote); border-right: 1px solid var(--border);
+  padding: 16px 12px 12px;
+}
+.marque { display: flex; align-items: center; gap: 9px; padding: 4px 8px 14px; font-weight: 600; letter-spacing: -.01em }
+.marque-carre {
+  width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--accent); color: #fff;
+}
+.lien {
+  display: flex; align-items: center; gap: 9px; min-height: 36px; width: 100%;
+  padding: 6px 9px; border: 0; background: none; cursor: pointer; text-align: left;
+  border-radius: var(--r-sm); font-size: .875rem; color: var(--text-muted);
+  transition: background 140ms var(--ease), color 140ms var(--ease);
+}
+.lien:hover { background: var(--hover); color: var(--text) }
+.lien[aria-current='page'] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1) }
+.lien .grow { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.lien-nombre { font-family: var(--mono); font-size: .75rem; color: var(--text-soft) }
+.pastille { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); flex: 0 0 auto }
+.nav-titre {
+  display: flex; align-items: center; gap: 6px; margin: 14px 0 2px; padding: 0 9px;
+  font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-soft);
+}
+.nav-titre .grow { flex: 1 }
+.bouton-icone {
+  appearance: none; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 7px; color: var(--text-soft);
+}
+.bouton-icone:hover { background: var(--surface-3); color: var(--text) }
+.cote-pied { margin-top: auto; display: grid; gap: 2px; border-top: 1px solid var(--border); padding-top: 8px }
+.utilisateur { display: flex; align-items: center; gap: 9px; padding: 8px 9px; font-size: .8125rem; color: var(--text-muted) }
+.avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: .75rem; font-weight: 600; color: var(--text-muted) }
+
+/* ---------- Zone principale ---------- */
+.zone { flex: 1 1 auto; min-width: 0 }
+.feuille { max-width: 1040px; margin: 0 auto; padding: 34px 28px 72px; display: grid; gap: 20px }
+
+.entete { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap }
+.entete-txt { flex: 1 1 320px; display: grid; gap: 4px }
+.entete h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.02em; font-weight: 600; display: flex; align-items: center; gap: 10px }
+.entete-sous { color: var(--text-muted); font-size: .9375rem }
+.entete-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+
+.bouton {
+  appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  min-height: 36px; padding: 0 13px; border-radius: var(--r-md);
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  font-size: .8125rem; font-weight: 500; white-space: nowrap;
+  transition: background 140ms var(--ease), border-color 140ms var(--ease);
+}
+.bouton:hover { border-color: var(--text-soft) }
+.bouton:active { transform: translateY(1px) }
+.bouton.principal { background: var(--accent); border-color: var(--accent); color: #fff }
+.bouton.principal:hover { filter: brightness(1.06) }
+.bouton.discret { border-color: var(--border); color: var(--text-muted) }
+
+/* ---------- Barre de maquette ---------- */
+.maquette-barre {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 12px; border: 1px dashed var(--border-strong); border-radius: var(--r-md);
+  background: var(--surface-2); font-size: .8125rem; color: var(--text-soft);
+}
+.maquette-barre .etiquette { font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: .6875rem }
+.seg { display: inline-flex; padding: 2px; gap: 2px; background: var(--surface-3); border-radius: 9px }
+.seg button {
+  appearance: none; border: 0; background: none; cursor: pointer;
+  padding: 5px 11px; border-radius: 7px; font-size: .8125rem; font-weight: 500; color: var(--text-muted);
+}
+.seg button[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1) }
+.seg button:hover { color: var(--text) }
+
+/* ---------- Sections ---------- */
+.section { display: grid; gap: 10px; min-width: 0 }
+.feuille > *, #vue > * { min-width: 0 }
+.section-tete { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.section-tete h2 { font-size: .9375rem; font-weight: 600; letter-spacing: -.005em }
+.section-tete .compte {
+  font-family: var(--mono); font-size: .75rem; color: var(--text-muted);
+  background: var(--surface-3); padding: 1px 7px; border-radius: 999px;
+}
+.section-tete .note { margin-left: auto; font-size: .8125rem; color: var(--text-soft) }
+
+.cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(286px, 1fr)); gap: 12px }
+.carte-projet {
+  display: grid; gap: 12px; text-align: left; cursor: pointer; min-width: 0;
+  padding: 15px 16px 14px; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+  transition: border-color 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
+  appearance: none; font: inherit;
+}
+.carte-projet:hover { border-color: var(--border-strong); transform: translateY(-1px) }
+.carte-projet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.carte-tete { display: flex; align-items: center; gap: 9px; min-width: 0 }
+.carte-tete h3 { font-size: .9375rem; font-weight: 600; letter-spacing: -.005em; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.horizon { display: inline-flex; align-items: baseline; gap: 7px; font-size: .8125rem; color: var(--text-muted); flex: 0 0 auto; white-space: nowrap }
+.horizon .date { font-family: var(--mono); font-variant-numeric: tabular-nums }
+.pilule {
+  font-family: var(--mono); font-size: .75rem; font-weight: 500; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  background: var(--surface-3); color: var(--text-muted);
+}
+.pilule.proche { background: var(--warning-soft); color: var(--warning) }
+.progres { display: flex; align-items: center; gap: 10px }
+.barre { flex: 1 1 auto; height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden }
+.barre span { display: block; height: 100%; border-radius: inherit; background: var(--pc); transition: width 300ms var(--ease) }
+.compte-etapes { font-family: var(--mono); font-size: .75rem; color: var(--text-muted); white-space: nowrap }
+.prochaine { display: flex; align-items: baseline; gap: 7px; font-size: .8125rem; color: var(--text-muted); min-height: 20px; min-width: 0 }
+.prochaine .libelle { color: var(--text-soft) }
+.prochaine .titre-note { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 0 1 auto; min-width: 0 }
+.prochaine .quand { margin-left: auto; font-family: var(--mono); font-size: .75rem; color: var(--text-soft); white-space: nowrap }
+.prochaine.vide .titre-note { color: var(--success) }
+
+/* ---------- Projets sans échéance ---------- */
+.lignes { border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); overflow: hidden }
+.ligne {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px;
+  padding: 9px 15px; background: none; border: 0; cursor: pointer; text-align: left; font: inherit;
+}
+.ligne + .ligne { border-top: 1px solid var(--border) }
+.ligne:hover { background: var(--hover) }
+.ligne .nom { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875rem; font-weight: 500 }
+.ligne .resume { font-size: .8125rem; color: var(--text-soft); white-space: nowrap }
+.ligne .chevron { color: var(--text-soft); transition: transform 180ms var(--ease) }
+.ligne[aria-expanded='true'] .chevron { transform: rotate(180deg) }
+
+/* ---------- Chronologie ---------- */
+.rail { position: relative; display: grid; gap: 0; padding-left: 0 }
+.rail-item { display: grid; grid-template-columns: 84px 22px 1fr; align-items: start; gap: 0 }
+.rail-item .colonne-date {
+  text-align: right; padding: 16px 12px 0 0; font-family: var(--mono); font-size: .8125rem;
+  color: var(--text-muted); line-height: 1.35;
+}
+.rail-item .colonne-date .j { display: block; font-size: .75rem; color: var(--text-soft) }
+.rail-item .colonne-trait { position: relative; align-self: stretch; display: flex; justify-content: center }
+.rail-item .colonne-trait::before { content: ''; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--border) }
+.rail-item:first-child .colonne-trait::before { top: 22px }
+.rail-item:last-child .colonne-trait::before { height: 22px; inset: 0 auto auto 50% }
+.rail-item .point {
+  position: relative; margin-top: 20px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--pc); box-shadow: 0 0 0 4px var(--bg); z-index: 1;
+}
+.rail-contenu { padding: 12px 0 14px 6px }
+.rail-titre { display: inline-flex; align-items: center; gap: 9px; background: none; border: 0; cursor: pointer; padding: 0; font: inherit; text-align: left }
+.rail-titre h3 { font-size: .9375rem; font-weight: 600 }
+.rail-sous { font-size: .8125rem; color: var(--text-soft); margin-top: 2px }
+.rail-notes { display: grid; gap: 4px; margin-top: 9px }
+.rail-note { display: flex; align-items: baseline; gap: 8px; font-size: .8125rem; color: var(--text-muted) }
+.rail-note .quand { font-family: var(--mono); font-size: .75rem; color: var(--text-soft); min-width: 52px }
+.rail-note.fait .nom { color: var(--text-soft); text-decoration: line-through }
+
+/* ---------- Page projet ---------- */
+.fil { display: flex; align-items: center; gap: 7px; font-size: .8125rem; color: var(--text-soft) }
+.fil a:hover { color: var(--text); text-decoration: underline }
+.projet-entete { display: grid; gap: 12px }
+.projet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: .875rem; color: var(--text-muted) }
+.projet-meta .mono { color: var(--text) }
+.projet-meta .sep { color: var(--border-strong) }
+.projet-progres { display: flex; align-items: center; gap: 12px }
+.projet-progres .barre { height: 8px }
+
+.saisie {
+  display: grid; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.saisie:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-1) }
+.saisie textarea {
+  width: 100%; min-height: 50px; padding: 14px 15px 4px; border: 0; background: none; resize: none;
+  color: var(--text); font: 400 1rem/1.5 var(--font); outline: none;
+}
+.saisie textarea::placeholder { color: color-mix(in srgb, var(--text) 30%, var(--text-muted)) }
+.saisie-barre { display: flex; align-items: center; gap: 8px; padding: 2px 10px 10px 12px; flex-wrap: wrap }
+.saisie-barre .champ-date {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 9px;
+  border: 1px solid var(--border); border-radius: var(--r-sm); font-size: .8125rem; color: var(--text-muted);
+}
+.saisie-barre input[type='date'] { border: 0; background: none; color: var(--text); font: inherit; outline: none }
+.saisie-barre select {
+  min-height: 32px; padding: 0 7px; border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text-muted); font-size: .8125rem;
+}
+.saisie-barre .pousse { margin-left: auto }
+
+.notes { border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); overflow: hidden }
+.note-ligne {
+  display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: 10px;
+  padding: 9px 14px 9px 8px; min-height: 48px; cursor: pointer; background: none; border: 0;
+  width: 100%; text-align: left; font: inherit;
+}
+.note-ligne + .note-ligne { border-top: 1px solid var(--border) }
+.note-ligne:hover { background: var(--hover) }
+.coche {
+  appearance: none; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border-strong);
+  background: none; cursor: pointer; display: grid; place-items: center; color: transparent; justify-self: center;
+  transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+}
+.coche:hover { border-color: var(--text-soft) }
+.note-ligne[data-fait='true'] .coche { background: var(--success); border-color: var(--success); color: #fff }
+.note-titre { min-width: 0; font-size: .9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.note-ligne[data-fait='true'] .note-titre { color: var(--text-soft); text-decoration: line-through }
+.note-quand { font-family: var(--mono); font-size: .75rem; color: var(--text-soft); white-space: nowrap }
+.note-quand.proche { color: var(--warning) }
+.prio { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong) }
+.prio[data-p='haute'] { background: var(--danger) }
+.prio[data-p='moyenne'] { background: var(--warning) }
+.prio[data-p='basse'] { background: var(--border-strong) }
+
+/* ---------- Note de conception ---------- */
+.conception {
+  display: grid; gap: 8px; margin-top: 6px; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-2);
+}
+.conception h2 { font-size: .8125rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--text-soft) }
+.conception ul { display: grid; gap: 6px; font-size: .875rem; color: var(--text-muted) }
+.conception li { display: flex; gap: 9px; align-items: baseline }
+.conception li svg { color: var(--text-soft); flex: 0 0 auto; transform: translateY(2px) }
+.conception strong { color: var(--text); font-weight: 500 }
+
+/* ---------- Fiche ---------- */
+.voile { position: fixed; inset: 0; z-index: 30; border: 0; padding: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease) }
+.voile.ouvert { opacity: 1; pointer-events: auto }
+.detail {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(452px, 100%);
+  background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-3);
+  display: grid; grid-template-rows: auto 1fr auto; transform: translateX(100%);
+  transition: transform 260ms var(--ease);
+}
+.detail.ouvert { transform: none }
+.detail-tete { display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px 18px; border-bottom: 1px solid var(--border) }
+.detail-tete .grow { flex: 1 }
+.detail-tete .surtitre { font-size: .75rem; color: var(--text-soft) }
+.detail-corps { overflow: auto; padding: 16px 18px 18px; display: grid; gap: 14px; align-content: start }
+.detail-corps input, .detail-corps textarea, .detail-corps select {
+  width: 100%; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface);
+  color: var(--text); font: inherit; padding: 8px 10px;
+}
+.detail-corps textarea { min-height: 120px; resize: vertical; line-height: 1.5 }
+.champ { display: grid; gap: 5px }
+.champ > label { font-size: .75rem; font-weight: 500; letter-spacing: .03em; text-transform: uppercase; color: var(--text-soft) }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.detail-pied { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-top: 1px solid var(--border); font-size: .8125rem; color: var(--text-soft) }
+.detail-pied .pousse { margin-left: auto }
+
+/* ---------- Dialogue ---------- */
+dialog.boite {
+  width: min(460px, calc(100vw - 24px)); border: 1px solid var(--border); border-radius: var(--r-lg);
+  background: var(--surface); color: var(--text); padding: 0; box-shadow: var(--shadow-3);
+}
+dialog.boite::backdrop { background: var(--scrim) }
+.boite-tete { display: flex; align-items: center; gap: 10px; padding: 16px 16px 6px 18px }
+.boite-tete h2 { font-size: 1.0625rem; font-weight: 600; flex: 1 }
+.boite-corps { display: grid; gap: 13px; padding: 8px 18px 4px }
+.boite-pied { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 18px 16px }
+.aide { font-size: .8125rem; color: var(--text-soft) }
+.teintes { display: flex; gap: 8px; flex-wrap: wrap }
+.teinte { position: relative; width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer; background: var(--pc) }
+.teinte[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pc) }
+.erreur { font-size: .8125rem; color: var(--danger) }
+
+/* ---------- Divers ---------- */
+.entete .burger { display: none }
+.pied-notes { display: flex; justify-content: space-between; gap: 12px; font-size: .75rem; color: var(--text-soft); flex-wrap: wrap }
+.lien-discret { background: none; border: 0; padding: 0; cursor: pointer; color: var(--text-soft); font-size: .75rem; text-decoration: underline; text-underline-offset: 2px }
+.lien-discret:hover { color: var(--text) }
+
+@media (max-width: 980px) {
+  .cote {
+    position: fixed; z-index: 50; inset: 0 auto 0 0; transform: translateX(-100%);
+    transition: transform 240ms var(--ease); box-shadow: var(--shadow-3);
   }
-
-  :root {
-    color-scheme: light;
-    --bg: #eeeeea;
-    --surface: #ffffff;
-    --surface-2: #f5f5f1;
-    --surface-3: #e9e9e3;
-    --border: #e4e4dd;
-    --border-strong: #cdcdc3;
-    --text: #14161a;
-    --text-muted: #4d545e;
-    --text-soft: #6b7280;
-    --accent: #2560e0;
-    --accent-soft: #eef3fd;
-    --success: #157347;
-    --warning: #a2620a;
-    --danger: #b42318;
-    --teal: #2f7f76;
-    --shadow-1: 0 1px 2px rgb(20 22 26 / 0.05), 0 1px 1px rgb(20 22 26 / 0.03);
-    --shadow-2: 0 2px 6px rgb(20 22 26 / 0.06), 0 12px 28px -10px rgb(20 22 26 / 0.16);
-    --r-md: 11px;
-    --r-lg: 14px;
-    --font: 'Host Grotesk Variable', 'Host Grotesk', 'Helvetica Neue', Arial, sans-serif;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    --flou: 34px;
-  }
-
-  :root[data-theme='sombre'] {
-    color-scheme: dark;
-    --bg: #101216;
-    --surface: #181b21;
-    --surface-2: #1f232a;
-    --surface-3: #272c34;
-    --border: #2a2f37;
-    --border-strong: #3b424c;
-    --text: #eef0f4;
-    --text-muted: #aeb5c0;
-    --text-soft: #8d95a1;
-    --accent: #6d97f5;
-    --accent-soft: #1c2740;
-    --success: #4fb386;
-    --warning: #d8a152;
-    --danger: #e0705f;
-    --teal: #57b3a8;
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-2: 0 12px 30px -12px rgb(0 0 0 / 0.65);
-  }
-
-  *, *::before, *::after { box-sizing: border-box }
-  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 400 1rem/1.55 var(--font);
-    -webkit-font-smoothing: antialiased;
-  }
-  h1, h2, p, ul { margin: 0 }
-
-  .page { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; display: grid; gap: 22px }
-
-  .entete { display: grid; gap: 6px }
-  .entete h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600 }
-  .entete p { color: var(--text-muted); max-width: 62ch }
-
-  .outils { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
-  .outils .grow { flex: 1 1 auto }
-  .seg {
-    display: inline-flex; padding: 3px; gap: 2px;
-    background: var(--surface-3); border-radius: var(--r-md);
-
-    & button {
-      appearance: none; border: 0; background: none; cursor: pointer;
-      padding: 6px 12px; border-radius: 8px;
-      font: 500 0.8125rem var(--font); color: var(--text-muted);
-      transition: background 160ms var(--ease), color 160ms var(--ease);
-
-      &:hover { color: var(--text) }
-      &[aria-pressed='true'] { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1) }
-    }
-  }
-
-  .btn {
-    appearance: none; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 7px;
-    min-height: 36px; padding: 0 14px;
-    background: var(--surface); color: var(--text);
-    border: 1px solid var(--border-strong); border-radius: var(--r-md);
-    font: 500 0.8125rem var(--font);
-
-    &:active { transform: translateY(1px) }
-    &[aria-pressed='true'] { background: var(--surface-3); border-color: var(--border) }
-  }
-
-  .scene { display: grid; gap: 10px }
-  .scene-titre { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
-  .scene-titre h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em }
-  .scene-titre span { font-size: 0.8125rem; color: var(--text-soft) }
-
-  /* ---------- La barre de saisie ---------- */
-  .composer {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: grid;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-1);
-    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
-
-    &:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-1) }
-
-    & textarea {
-      position: relative; z-index: 1;
-      width: 100%; min-height: 52px; max-height: 45vh; padding: 15px 15px 6px; resize: none;
-      background: transparent; border: 0; color: var(--text);
-      font: 400 1rem/1.5 var(--font);
-
-      &::placeholder { color: color-mix(in srgb, var(--text) 30%, var(--text-muted)) }
-      &:focus-visible { outline: none }
-    }
-
-    & .nappes { display: none }
-    &.est-actuel .nappes { display: block }
-    &.est-actuel .fond-errant { display: none }
-  }
-
-  /* ---------- Proposition : quatre disques errants ---------- */
-  :root { --bleu: var(--accent); --violet: #6f4fd0; --rouge: var(--danger); --sarcelle: var(--teal) }
-
-  .fond-errant {
-    position: absolute; inset: 0; z-index: 0; overflow: hidden;
-    border-radius: inherit; pointer-events: none;
-
-    --fond-errant-opacite: 0.34;
-  }
-
-  :root[data-theme='sombre'] .fond-errant { --fond-errant-opacite: 0.3 }
-
-  .fond-errant > i {
-    position: absolute; top: 50%;
-    height: var(--h, 165%); aspect-ratio: 1; border-radius: 50%;
-    opacity: var(--fond-errant-opacite);
-    will-change: translate, scale;
-    background: radial-gradient(closest-side at 50% 50%, var(--c) 0%, color-mix(in srgb, var(--c) 55%, transparent) 40%, color-mix(in srgb, var(--c) 20%, transparent) 66%, transparent 86%);
-  }
-  .fond-errant > i:nth-child(1) { --c: var(--bleu);    --h: 450%; left: 2%;  animation: fond-errant-a 23s ease-in-out infinite }
-  .fond-errant > i:nth-child(2) { --c: var(--violet);  --h: 470%; left: 22%; animation: fond-errant-b 29s ease-in-out -7s infinite }
-  .fond-errant > i:nth-child(3) { --c: var(--rouge);   --h: 440%; left: 42%; animation: fond-errant-c 37s ease-in-out -19s infinite }
-  .fond-errant > i:nth-child(4) { --c: var(--sarcelle); --h: 490%; left: 62%; animation: fond-errant-d 43s ease-in-out -31s infinite }
-
-  @keyframes fond-errant-a {
-    0% { translate: -12% -46%; scale: 1.00 }
-    15% { translate: 11% -52%; scale: 1.10 }
-    33% { translate: -7% -26%; scale: 0.98 }
-    52% { translate: 9% -48%; scale: 1.15 }
-    71% { translate: -11% -32%; scale: 0.99 }
-    86% { translate: 5% -53%; scale: 1.06 }
-    100% { translate: -12% -46%; scale: 1.00 }
-  }
-  @keyframes fond-errant-b {
-    0% { translate: 10% -30%; scale: 1.07 }
-    18% { translate: -11% -50%; scale: 0.98 }
-    35% { translate: 7% -24%; scale: 1.14 }
-    54% { translate: -9% -54%; scale: 1.00 }
-    73% { translate: 11% -36%; scale: 0.99 }
-    88% { translate: -4% -27%; scale: 1.10 }
-    100% { translate: 10% -30%; scale: 1.07 }
-  }
-  @keyframes fond-errant-c {
-    0% { translate: 5% -44%; scale: 0.99 }
-    21% { translate: -11% -25%; scale: 1.13 }
-    40% { translate: 10% -51%; scale: 1.04 }
-    59% { translate: -5% -30%; scale: 1.18 }
-    78% { translate: 8% -48%; scale: 0.98 }
-    100% { translate: 5% -44%; scale: 0.99 }
-  }
-  @keyframes fond-errant-d {
-    0% { translate: -9% -52%; scale: 1.08 }
-    17% { translate: 11% -28%; scale: 0.99 }
-    38% { translate: -10% -50%; scale: 1.14 }
-    57% { translate: 6% -26%; scale: 1.00 }
-    76% { translate: -5% -54%; scale: 1.10 }
-    89% { translate: 10% -38%; scale: 0.98 }
-    100% { translate: -9% -52%; scale: 1.08 }
-  }
-
-  .nappes {
-    position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    overflow: hidden;
-
-    --attenue: 1;
-    --pic-froid: 0.95;
-
-    & .voile {
-      position: absolute; inset: 0; z-index: 3;
-      background: linear-gradient(
-        color-mix(in srgb, var(--surface) 30%, transparent),
-        color-mix(in srgb, var(--surface) 44%, transparent)
-      );
-    }
-  }
-
-  :root[data-theme='sombre'] .nappes { --attenue: 0.85; --pic-froid: 0.6 }
-
-  :root[data-theme='sombre'] .voile {
-    background: linear-gradient(
-      color-mix(in srgb, var(--surface) 22%, transparent),
-      color-mix(in srgb, var(--surface) 40%, transparent)
-    );
-  }
-
-  .nappe {
-    position: absolute; inset: -25% -12%; z-index: 1;
-
-    &.nappe-froide { animation: bascule-froide 63s ease-in-out infinite alternate }
-    &.nappe-chaude { animation: bascule-chaude 49s ease-in-out infinite alternate }
-  }
-
-  .nuage {
-    position: absolute;
-    inline-size: var(--l); block-size: var(--h);
-    inset-inline-start: var(--x); inset-block-start: var(--y);
-    animation: glisse-x var(--dx) linear infinite alternate; animation-delay: var(--rx, 0s);
-    will-change: transform;
-
-    & > i {
-      position: absolute; inset: 0; border-radius: 50%;
-      background: var(--c); opacity: calc(var(--o) * var(--attenue));
-      filter: blur(var(--flou)) saturate(1.35);
-      animation: glisse-y var(--dy) linear infinite alternate; animation-delay: var(--ry, 0s);
-      will-change: transform;
-    }
-  }
-
-  @keyframes glisse-x {
-    from { transform: translate3d(calc(var(--amp-x) * -1), 0, 0) rotate(var(--rot-a)) }
-    to { transform: translate3d(var(--amp-x), 0, 0) rotate(var(--rot-b)) }
-  }
-  @keyframes glisse-y {
-    from { transform: translate3d(0, calc(var(--amp-y) * -1), 0) }
-    to { transform: translate3d(0, var(--amp-y), 0) }
-  }
-  @keyframes bascule-froide {
-    from { opacity: var(--pic-froid) }
-    to { opacity: 0.48 }
-  }
-  @keyframes bascule-chaude {
-    from { opacity: 0.22 }
-    to { opacity: 0.92 }
-  }
-
-
-
-
-  /* ---------- Barre d'options ---------- */
-  .composer-bar {
-    position: relative; z-index: 1;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    padding: 2px 10px 10px 12px;
-  }
-
-  .puce {
-    display: inline-flex; align-items: center; gap: 7px;
-    min-height: 36px; padding: 0 10px;
-    background: var(--surface); color: var(--text-muted);
-    border: 1px solid var(--border); border-radius: 9px;
-    font: 500 0.8125rem var(--font);
-  }
-  .puce .point { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--accent) }
-  .puce.est-vide { border-style: dashed }
-
-  .bascule {
-    display: inline-flex; align-items: center; gap: 8px;
-    min-height: 36px; padding: 0 4px;
-    appearance: none; border: 0; background: none; cursor: pointer;
-    color: var(--text-muted); font: 500 0.8125rem var(--font);
-    transition: color 160ms var(--ease);
-
-    &:hover { color: var(--text) }
-    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-md) }
-    &[aria-checked='true'] { color: var(--accent) }
-
-    & .piste {
-      position: relative; inline-size: 42px; block-size: 24px; border-radius: 999px;
-      background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border-strong);
-      transition: background 180ms var(--ease), box-shadow 180ms var(--ease);
-    }
-    & .rond {
-      position: absolute; top: 3px; left: 3px; inline-size: 18px; block-size: 18px;
-      border-radius: 50%; background: #fff;
-      box-shadow: 0 1px 2px rgb(0 0 0 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.08);
-      transition: transform 220ms cubic-bezier(0.34, 1.46, 0.64, 1);
-    }
-    &[aria-checked='true'] .piste { background: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
-    &[aria-checked='true'] .rond { transform: translateX(18px) }
-  }
-
-  .btn-ajouter {
-    appearance: none; cursor: pointer; margin-left: auto;
-    display: inline-flex; align-items: center; gap: 7px;
-    min-height: 36px; padding: 0 16px;
-    background: var(--accent); color: #fff; border: 0; border-radius: 9px;
-    font: 600 0.8125rem var(--font);
-    box-shadow: var(--shadow-1);
-
-    &:hover { filter: brightness(1.06) }
-    &:active { transform: translateY(1px) }
-  }
-
-  .legende { font-size: 0.8125rem; color: var(--text-soft) }
-
-  /* ---------- Ce qui change ---------- */
-  .changes {
-    display: grid; gap: 10px; padding: 18px 20px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
-
-    & h2 { font-size: 1rem; font-weight: 600 }
-    & ul { display: grid; gap: 7px; padding-left: 18px; color: var(--text-muted) }
-    & li::marker { color: var(--accent) }
-    & strong { color: var(--text); font-weight: 600 }
-  }
-
-  .pied { font-size: 0.8125rem; color: var(--text-soft) }
-
-  [data-pause] .nappes *, [data-pause] .fond-errant > i { animation-play-state: paused }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nappes *, .fond-errant > i { animation: none !important }
-    .fond-errant > i:nth-child(1) { translate: 0% -42% }
-    .fond-errant > i:nth-child(2) { translate: 2% -38% }
-    .fond-errant > i:nth-child(3) { translate: -2% -44% }
-    .fond-errant > i:nth-child(4) { translate: 3% -36% }
-  }
-
-  @media (max-width: 599px) {
-    .fond-errant { --fond-errant-opacite: 0.24 }
-    :root[data-theme='sombre'] .fond-errant { --fond-errant-opacite: 0.22 }
-    .fond-errant > i:nth-child(1) { --h: 250% }
-    .fond-errant > i:nth-child(2) { --h: 270% }
-    .fond-errant > i:nth-child(3) { --h: 240% }
-    .fond-errant > i:nth-child(4) { --h: 290% }
-    .page { padding: 24px 14px 48px }
-    .entete h1 { font-size: 1.375rem }
-    .composer-bar { gap: 6px }
-    .puce { padding: 0 8px }
-    .bascule .libelle { display: none }
-    .btn-ajouter { padding: 0 12px }
-  }
+  .cote.ouvert { transform: none }
+  .entete .burger { display: grid }
+  .feuille { padding: 22px 18px 64px }
+}
+@media (max-width: 599px) {
+  .entete h1 { font-size: 1.4375rem }
+  .cartes { grid-template-columns: 1fr }
+  .horizon .date { display: none }
+  .rail-item { grid-template-columns: 62px 18px 1fr }
+  .detail { top: auto; width: 100%; height: 92%; border-left: 0; border-top: 1px solid var(--border);
+    border-radius: 18px 18px 0 0; transform: translateY(100%) }
+  .detail.ouvert { transform: none }
+  .detail-boite-poignee { display: block }
+  .saisie-barre .champ-date, .saisie-barre select { flex: 1 1 auto }
+}
+.poignee { display: none }
+@media (max-width: 599px) { .poignee { display: block; width: 38px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 8px auto 0 } }
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="entete">
-    <h1>Fond de la saisie</h1>
-    <p>Le fond de la barre de saisie, fait cette fois de quatre disques flous qui suivent chacun un trajet en boucle, d'après le document « Fond errant ». Bascule entre cette proposition et le fond livré aujourd'hui.</p>
-  </header>
-
-  <div class="outils">
-    <div class="seg" role="group" aria-label="Version de l'effet">
-      <button type="button" data-version="proposition" aria-pressed="true">Proposition</button>
-      <button type="button" data-version="aujourdhui" aria-pressed="false">Aujourd'hui</button>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="app">
+  <aside class="cote" id="cote" aria-label="Navigation">
+    <div class="marque"><span class="marque-carre"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.4 5.6a1 1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.9 2.9a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .9-.5z"/></svg></span><span>Carnet</span></div>
+    <a class="lien" href="#/" data-nav="accueil"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span class="grow">Accueil</span><span class="lien-nombre">12</span></a>
+    <a class="lien" href="#/" data-nav="horizon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h3.6l1.8 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span class="grow" data-lib-liste>Projets</span><span class="lien-nombre" id="nav-total"></span></a>
+    <div class="nav-titre"><span data-lib-liste2>Projets</span><button type="button" class="bouton-icone" id="nav-nouveau" aria-label="Nouveau"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <ul id="nav-projets"></ul>
+    <div class="cote-pied">
+      <button type="button" class="lien" id="apparence"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg><span class="grow">Apparence</span><span class="lien-nombre" id="apparence-nom">Clair</span></button>
+      <a class="lien" href="#/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.9a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg><span class="grow">Réglages</span></a>
+      <div class="utilisateur"><span class="avatar">J</span><span>jordan</span></div>
     </div>
-    <div class="seg" role="group" aria-label="Thème">
-      <button type="button" data-theme="clair" aria-pressed="true">Clair</button>
-      <button type="button" data-theme="sombre" aria-pressed="false">Sombre</button>
-    </div>
-    <span class="grow"></span>
-    <button type="button" class="btn" id="pause" aria-pressed="false">Pause</button>
-  </div>
-
-  <main class="scene">
-    <div class="scene-titre">
-      <h2>Accueil · la barre de saisie</h2>
-      <span id="etat-version">proposition</span>
-    </div>
-
-    <div class="composer" id="composer">
-      <div class="fond-errant" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="nappes" aria-hidden="true">
-        <div class="nappe nappe-froide">
-          <span class="nuage" style="--x:4%;  --y:6%;   --l:58%; --h:200%; --c:var(--accent);  --o:.52; --dx:31s;  --dy:21s; --rx:-6s; --ry:-3s;  --amp-x:12%;  --amp-y:23%; --rot-a:-3deg; --rot-b:4deg"><i></i></span>
-          <span class="nuage" style="--x:32%; --y:-18%; --l:44%; --h:210%; --c:var(--teal);    --o:.40; --dx:41s;  --dy:27s; --rx:-15s; --ry:-11s;  --amp-x:14%;  --amp-y:21%;  --rot-a:5deg;  --rot-b:-6deg"><i></i></span>
-          <span class="nuage" style="--x:58%; --y:22%;  --l:50%; --h:190%; --c:var(--accent);  --o:.26; --dx:25s;  --dy:19s; --rx:-3s; --ry:-14s;  --amp-x:17%;  --amp-y:27%; --rot-a:-6deg; --rot-b:2deg"><i></i></span>
-          <span class="nuage" style="--x:78%; --y:-12%; --l:38%; --h:200%; --c:var(--teal);    --o:.30; --dx:57s;  --dy:35s; --rx:-20s; --ry:-7s;  --amp-x:14%;  --amp-y:21%; --rot-a:2deg;  --rot-b:-4deg"><i></i></span>
+  </aside>
+  <button type="button" class="voile" id="voile-cote" tabindex="-1" aria-label="Fermer le menu"></button>
+  <main class="zone" id="contenu">
+    <div class="feuille">
+      <header class="entete">
+        <button type="button" class="bouton-icone burger" id="ouvrir-cote" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="entete-txt">
+          <h1 id="titre"><span class="grow" data-lib-liste3>Projets</span></h1>
+          <p class="entete-sous" id="sous-titre"></p>
         </div>
-        <div class="nappe nappe-chaude">
-          <span class="nuage" style="--x:12%; --y:30%;  --l:46%; --h:180%; --c:var(--warning); --o:.40; --dx:29s;  --dy:25s; --rx:-9s; --ry:-18s;  --amp-x:14%;  --amp-y:25%; --rot-a:4deg;  --rot-b:-5deg"><i></i></span>
-          <span class="nuage" style="--x:40%; --y:-24%; --l:40%; --h:200%; --c:var(--danger);  --o:.26; --dx:47s;  --dy:31s; --rx:-13s; --ry:-5s;  --amp-x:12%;  --amp-y:23%; --rot-a:-2deg; --rot-b:6deg"><i></i></span>
-          <span class="nuage" style="--x:64%; --y:34%;  --l:44%; --h:170%; --c:var(--success); --o:.30; --dx:35s;  --dy:29s; --rx:-2s; --ry:-22s; --amp-x:14%;  --amp-y:28%; --rot-a:-5deg; --rot-b:3deg"><i></i></span>
-          <span class="nuage" style="--x:84%; --y:-6%;  --l:36%; --h:190%; --c:var(--warning); --o:.36; --dx:64s;  --dy:39s; --rx:-27s; --ry:-10s;  --amp-x:14%;  --amp-y:23%; --rot-a:3deg;  --rot-b:-3deg"><i></i></span>
+        <div class="entete-actions" id="actions"></div>
+      </header>
+      <div class="maquette-barre" id="barre-maquette">
+        <span class="etiquette">Maquette</span>
+        <span>Vocabulaire</span>
+        <div class="seg" id="seg-vocab" role="group" aria-label="Vocabulaire">
+          <button type="button" data-vocab="projets" aria-pressed="true">Projets</button>
+          <button type="button" data-vocab="dossiers" aria-pressed="false">Dossiers</button>
+          <button type="button" data-vocab="chantiers" aria-pressed="false">Chantiers</button>
         </div>
-        <span class="voile"></span>
+        <span id="sep-layout">·</span>
+        <span>Vue</span>
+        <div class="seg" id="seg-layout" role="group" aria-label="Vue">
+          <button type="button" data-vue="cartes" aria-pressed="true">Cartes</button>
+          <button type="button" data-vue="chronologie" aria-pressed="false">Chronologie</button>
+        </div>
       </div>
-
-      <textarea rows="2" placeholder="Noter une idée…"></textarea>
-
-      <div class="composer-bar">
-        <span class="puce"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Sans priorité</span>
-        <span class="puce"><span class="point"></span>Homelab</span>
-        <span class="puce est-vide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>jj/mm/aaaa</span>
-        <button type="button" class="bascule" role="switch" aria-checked="false" aria-label="Maquette à valider">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor"/><circle cx="15" cy="9.5" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/></svg>
-          <span class="libelle">Maquette</span>
-          <span class="piste" aria-hidden="true"><span class="rond"></span></span>
-        </button>
-        <button type="button" class="btn-ajouter">Ajouter</button>
-      </div>
+      <div id="vue"></div>
+      <p class="pied-notes"><span>Maquette de présentation — données d’exemple, aucune note réelle.</span><button type="button" class="lien-discret" id="reinit">Réinitialiser les exemples</button></p>
     </div>
-
-    <p class="legende">Le champ répond : écris dedans, coche la bascule, l'enregistrement n'a pas d'objet ici.</p>
   </main>
-
-  <section class="changes">
-    <h2>Ce qui change</h2>
-    <ul>
-      <li><strong>Quatre disques flous</strong> au lieu des huit nappes livrées, chacun avec un trajet de 5 à 6 étapes (translation et échelle) sur <strong>23, 29, 37 et 43 s</strong>. Les départs sont décalés par des délais négatifs : les quatre ne se retrouvent jamais dans la même position.</li>
-      <li><code>ease-in-out</code> entre les étapes, comme dans le document : la tache ralentit à chaque point puis repart, ce qui donne la dérive. Les durées n'ont pas de multiple commun.</li>
-      <li><strong>La douceur est un dégradé radial</strong> à quatre arrêts, à la place du <code>filter: blur(2.4rem)</code> du document : même fondu, sans filtrer une couche à chaque image (16,7 ms par image mesurés, animations en cours).</li>
-      <li><strong>Disques entremêlés</strong> : tailles de 440 à 490 % de la hauteur du champ (240 à 290 % sous 599 px), bases à 2, 22, 42 et 62 % de la largeur. Sur treize phases du cycle, deux disques voisins se chevauchent toujours (de 258 à 499 px dans une barre de 1000 px) : les quatre teintes se fondent en une nappe continue au lieu de se disperser.</li>
-      <li><strong>Courses ramenées à la barre</strong> : ±12 % de la largeur d'un disque à l'horizontale, de −54 à −24 % de sa hauteur à la verticale, pour que les disques passent l'un au-dessus de l'autre sans sortir du champ. Le document va de −40 à 200 %, cadré sur une carte plus haute.</li>
-      <li>Opacité <strong>0,34 en clair et 0,30 en sombre</strong> (document : 0,22 et 0,26), tenue pour que les taches se voient sur du blanc ; sous 599 px elle descend à <strong>0,24 et 0,22</strong>, car les disques, dimensionnés par la hauteur, y couvrent presque toute la barre. Relevé sur cinq phases du cycle, dans les deux thèmes : texte saisi <strong>≥ 8,6:1</strong>, texte indicatif <strong>≥ 4,8:1</strong> sur ordinateur et <strong>≥ 4,6:1</strong> en 390 px.</li>
-      <li>Sans mouvement (<code>prefers-reduced-motion</code>), chaque disque est posé à une place fixe, comme le prévoit le document.</li>
-    </ul>
-  </section>
-
-  <p class="pied">Données d'exemple. Maquette statique de la barre de saisie de Carnet 0.9.0 · révision du 30 novembre 2026.</p>
+  <button type="button" class="voile" id="voile" tabindex="-1" aria-label="Fermer la fiche"></button>
+  <aside class="detail" id="detail" aria-hidden="true" aria-label="Note">
+    <div>
+      <div class="poignee" aria-hidden="true"></div>
+      <div class="detail-tete">
+        <span class="surtitre" id="detail-surtitre"></span>
+        <span class="grow"></span>
+        <button type="button" class="bouton-icone" id="detail-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="detail-corps" id="detail-corps"></div>
+    <div class="detail-pied"><span id="detail-etat">Enregistré</span><button type="button" class="bouton discret" id="detail-basculer">Marquer faite</button></div>
+  </aside>
 </div>
 
+<dialog class="boite" id="dialogue">
+  <form method="dialog" id="form-projet">
+    <div class="boite-tete"><h2 id="dialogue-titre">Nouveau projet</h2><button type="button" class="bouton-icone" id="dialogue-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="boite-corps">
+      <div class="champ"><label for="champ-nom">Nom</label><input id="champ-nom" name="nom" required maxlength="80" autocomplete="off"></div>
+      <div class="champ"><label for="champ-echeance">Échéance (facultative)</label><input id="champ-echeance" name="echeance" type="date">
+        <span class="aide">Sans échéance, le projet reste une simple liste de notes : rien ne change.</span></div>
+      <div class="champ"><span class="aide" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;font-weight:500">Couleur</span>
+        <div class="teintes" id="teintes"></div></div>
+      <p class="erreur" id="dialogue-erreur" hidden></p>
+    </div>
+    <div class="boite-pied"><button type="button" class="bouton discret" id="dialogue-annuler">Annuler</button><button type="submit" class="bouton principal" id="dialogue-valider">Créer</button></div>
+  </form>
+</dialog>
+
 <script>
-  const racine = document.documentElement
-  const composer = document.getElementById('composer')
-  const pause = document.getElementById('pause')
-  const etatVersion = document.getElementById('etat-version')
 
-  function choisir(selecteur, attribut, valeur) {
-    document.querySelectorAll(selecteur).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attribut] === valeur)))
-  }
+const IC = {"marque": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4M2 10h4M2 14h4M2 18h4\"/><path d=\"M21.4 5.6a1 1 0 1 0-3-3l-5 5a2 2 0 0 0-.5.9l-.9 2.9a.5.5 0 0 0 .6.6l2.9-.8a2 2 0 0 0 .9-.5z\"/>", "accueil": "<path d=\"M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z\"/>", "horizon": "<path d=\"M4 7a2 2 0 0 1 2-2h3.6l1.8 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "reglages": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.9a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z\"/>", "soleil": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4\"/>", "lune": "<path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z\"/>", "chevron": "<path d=\"M6 9l6 6 6-6\"/>", "check": "<path d=\"M5 12.5 9.5 17 19 7\"/>", "fleche": "<path d=\"M5 12h13M13 6l6 6-6 6\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "fermer": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "coche": "<path d=\"M4 12.5 9 17.5 20 6.5\"/>", "calendrier": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"16\" rx=\"2\"/><path d=\"M8 3v4M16 3v4M3.5 10h17\"/>"}
+const ic = (nom, taille = 20) => `<svg viewBox="0 0 24 24" width="${taille}" height="${taille}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[nom]}</svg>`
 
-  function version(valeur) {
-    composer.classList.toggle('est-actuel', valeur === 'aujourdhui')
-    choisir('[data-version]', 'version', valeur)
-    etatVersion.textContent = valeur === 'aujourdhui' ? 'effet livré, huit nappes (0.9.0)' : 'proposition, quatre disques errants'
-    localStorage.setItem('carnet.fond.version', valeur)
-  }
+const TEINTES = ['clay', 'ochre', 'moss', 'teal', 'slate', 'plum', 'rose', 'stone']
+const PRIORITES = ['haute', 'moyenne', 'basse']
+const SEED = [{"id": "noel", "nom": "Noël 2026", "couleur": "clay", "echeance": "2026-12-25", "notes": [{"id": "n1", "titre": "Lister les cadeaux par personne", "corps": "Maman, Papa, Léa, les grands-parents. Une ligne par personne, on barre au fur et à mesure.", "echeance": "2026-11-23", "priorite": "haute", "fait": true}, {"id": "n2", "titre": "Idée pour Maman : un livre de cuisine", "corps": "Le grand livre des pâtes, vu à la librairie de la place.", "echeance": "2026-11-28", "priorite": "moyenne", "fait": true}, {"id": "n3", "titre": "Idée pour Papa : une lampe d’atelier", "corps": "La même que celle de l’atelier, en plus petit pour le garage.", "echeance": "2026-12-08", "priorite": "moyenne", "fait": false}, {"id": "n4", "titre": "Commander les livres", "corps": "Commander avant le 12 pour être livré à temps.", "echeance": "2026-12-12", "priorite": "haute", "fait": false}, {"id": "n5", "titre": "Réserver le train du 23", "corps": "", "echeance": "2026-12-09", "priorite": "haute", "fait": false}, {"id": "n6", "titre": "Idée pour Léa : un jeu de cartes", "corps": "", "echeance": null, "priorite": "basse", "fait": true}, {"id": "n7", "titre": "Préparer la table du réveillon", "corps": "Nappe, bougies, et sortir les verres du grenier.", "echeance": "2026-12-24", "priorite": "basse", "fait": false}]}, {"id": "lisbonne", "nom": "Voyage — Lisbonne", "couleur": "teal", "echeance": "2027-04-18", "notes": [{"id": "v1", "titre": "Choisir les dates", "corps": "Une semaine en avril, hors vacances scolaires.", "echeance": "2026-11-02", "priorite": "moyenne", "fait": true}, {"id": "v2", "titre": "Réserver les billets", "corps": "Comparer le train et l’avion ; l’avion est plus court depuis Metz.", "echeance": "2027-01-10", "priorite": "haute", "fait": false}, {"id": "v3", "titre": "Trouver un logement à Alfama", "corps": "", "echeance": "2027-02-01", "priorite": "moyenne", "fait": false}, {"id": "v4", "titre": "Lister les visites", "corps": "Belém, le château, le marché de Campo de Ourique.", "echeance": "2027-03-01", "priorite": "basse", "fait": false}, {"id": "v5", "titre": "Assurance voyage", "corps": "", "echeance": "2027-04-01", "priorite": "basse", "fait": false}, {"id": "v6", "titre": "Idée : cours de cuisine portugaise", "corps": "À chercher sur place plutôt qu’à réserver d’avance.", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "impots", "nom": "Impôts 2027", "couleur": "plum", "echeance": "2027-05-31", "notes": [{"id": "i1", "titre": "Rassembler les justificatifs", "corps": "Dons, frais de télétravail, travaux de l’appartement.", "echeance": "2027-04-15", "priorite": "moyenne", "fait": false}, {"id": "i2", "titre": "Vérifier la déclaration préremplie", "corps": "", "echeance": "2027-05-01", "priorite": "haute", "fait": false}, {"id": "i3", "titre": "Archiver l’avis d’imposition", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "genealogie", "nom": "Généalogie — livret de famille", "couleur": "moss", "echeance": "2027-06-30", "notes": [{"id": "g1", "titre": "Récupérer les actes de naissance", "corps": "Mairie de Montigny pour les trois dernières générations.", "echeance": "2027-03-20", "priorite": "moyenne", "fait": false}, {"id": "g2", "titre": "Numériser les photos de famille", "corps": "Le carton du grenier, à trier avec Maman.", "echeance": "2027-02-10", "priorite": "basse", "fait": false}, {"id": "g3", "titre": "Mettre en page le livret", "corps": "", "echeance": "2027-05-15", "priorite": "basse", "fait": false}, {"id": "g4", "titre": "Idée : offrir un exemplaire à chaque cousin", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "applis", "nom": "Idées d’applis", "couleur": "stone", "echeance": null, "notes": [{"id": "a1", "titre": "Un widget pour les promos U", "corps": "", "echeance": null, "priorite": "moyenne", "fait": true}, {"id": "a2", "titre": "Gestionnaire de prises", "corps": "", "echeance": null, "priorite": "basse", "fait": false}, {"id": "a3", "titre": "Lire les ordonnances à la voix", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "homelab", "nom": "Homelab", "couleur": "slate", "echeance": null, "notes": [{"id": "h1", "titre": "Sauvegarder les conteneurs", "corps": "", "echeance": null, "priorite": "haute", "fait": false}, {"id": "h2", "titre": "Réparer le disque du NAS", "corps": "", "echeance": null, "priorite": "moyenne", "fait": false}]}, {"id": "demenagement", "nom": "Déménagement du bureau", "couleur": "ochre", "echeance": "2026-10-23", "termine": true, "notes": [{"id": "d1", "titre": "Réserver le camion", "corps": "", "echeance": "2026-09-23", "priorite": "haute", "fait": true}, {"id": "d2", "titre": "Branché le réseau", "corps": "", "echeance": "2026-10-18", "priorite": "moyenne", "fait": true}]}]
+const CLE = 'carnet-maquette.projets.v1'
 
-  function theme(valeur) {
-    racine.dataset.theme = valeur
-    choisir('[data-theme]', 'theme', valeur)
-    localStorage.setItem('carnet.fond.theme', valeur)
-  }
+const etat = {
+  projets: [],
+  vue: localStorage.getItem('carnet-maquette.vue') || 'cartes',
+  vocab: localStorage.getItem('carnet-maquette.vocabulaire') || 'projets',
+  apparence: localStorage.getItem('carnet-maquette.apparence') || 'clair',
+  page: 'liste',
+  projetId: null,
+  noteId: null,
+  terminesOuverts: false,
+  faitesOuverts: false,
+}
 
-  document.querySelectorAll('[data-version]').forEach((b) => b.addEventListener('click', () => version(b.dataset.version)))
-  document.querySelectorAll('[data-theme]').forEach((b) => b.addEventListener('click', () => theme(b.dataset.theme)))
-  pause.addEventListener('click', () => {
-    const enPause = racine.toggleAttribute('data-pause')
-    pause.setAttribute('aria-pressed', String(enPause))
-    pause.textContent = enPause ? 'Reprendre' : 'Pause'
+const LIBELLES = {
+  projets: { liste: 'Projets', un: 'projet', nouveau: 'Nouveau projet', vide: 'Aucun projet' },
+  dossiers: { liste: 'Dossiers', un: 'dossier', nouveau: 'Nouveau dossier', vide: 'Aucun dossier' },
+  chantiers: { liste: 'Chantiers', un: 'chantier', nouveau: 'Nouveau chantier', vide: 'Aucun chantier' },
+}
+const lib = () => LIBELLES[etat.vocab]
+
+const charger = () => {
+  try {
+    const brut = localStorage.getItem(CLE)
+    if (brut) return JSON.parse(brut)
+  } catch (err) {}
+  return JSON.parse(JSON.stringify(SEED))
+}
+const enregistrer = () => localStorage.setItem(CLE, JSON.stringify(etat.projets))
+
+const aujourdhui = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d }
+const jour = (iso) => { const d = new Date(iso + 'T00:00:00'); d.setHours(0, 0, 0, 0); return d }
+const joursRestants = (iso) => Math.round((jour(iso) - aujourdhui()) / 86400000)
+const dateFr = (iso, court = false) => {
+  if (!iso) return ''
+  const d = jour(iso)
+  const mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+  return court ? `${d.getDate()} ${mois[d.getMonth()]}` : `${d.getDate()} ${mois[d.getMonth()]} ${d.getFullYear()}`
+}
+const echeanceTexte = (iso) => {
+  if (!iso) return 'Sans échéance'
+  const n = joursRestants(iso)
+  if (n === 0) return "aujourd’hui"
+  if (n > 0) return 'J-' + n
+  return 'J+' + Math.abs(n)
+}
+const projet = (id) => etat.projets.find((p) => p.id === id)
+const ouvertes = (p) => p.notes.filter((n) => !n.fait)
+const faites = (p) => p.notes.filter((n) => n.fait)
+const prochaine = (p) => ouvertes(p).filter((n) => n.echeance).sort((a, b) => a.echeance.localeCompare(b.echeance))[0] || null
+const pourcentage = (p) => (p.notes.length ? Math.round((faites(p).length / p.notes.length) * 100) : 0)
+const actifs = () => etat.projets.filter((p) => !p.termine)
+const dates = () => actifs().filter((p) => p.echeance).sort((a, b) => a.echeance.localeCompare(b.echeance))
+const sansDate = () => actifs().filter((p) => !p.echeance)
+const termines = () => etat.projets.filter((p) => p.termine)
+
+const pilule = (iso) => {
+  if (!iso) return ''
+  const n = joursRestants(iso)
+  const proche = n >= 0 && n <= 30
+  return `<span class="pilule${proche ? ' proche' : ''}">${echeanceTexte(iso)}</span>`
+}
+
+const carteProjet = (p) => {
+  const nx = prochaine(p)
+  const total = p.notes.length
+  const fait = faites(p).length
+  return `<a class="carte-projet" href="#/p/${p.id}" data-ouvrir="${p.id}" data-couleur="${p.couleur}">
+    <span class="carte-tete"><span class="pastille"></span><h3>${p.nom}</h3>
+      <span class="horizon">${p.echeance ? `<span class="date">${dateFr(p.echeance, true)}</span>${pilule(p.echeance)}` : ''}</span>
+    </span>
+    <span class="progres"><span class="barre"><span style="width:${pourcentage(p)}%"></span></span><span class="compte-etapes">${fait}/${total}</span></span>
+    <span class="prochaine${nx ? '' : ' vide'}">${nx
+      ? `<span class="libelle">Suivant</span><span class="titre-note">${nx.titre}</span><span class="quand">${dateFr(nx.echeance, true)}</span>`
+      : (total ? `Tout est fait${total ? '' : ''}` : 'Aucune note pour l’instant')}</span>
+  </a>`
+}
+
+const ligneProjet = (p) => `<button type="button" class="ligne" data-ouvrir="${p.id}" data-couleur="${p.couleur}">
+    <span class="pastille"></span><span class="nom">${p.nom}</span>
+    <span class="resume">${p.notes.length} note${p.notes.length > 1 ? 's' : ''} · ${ouvertes(p).length} à faire</span>
+    ${ic('fleche', 16)}
+  </button>`
+
+const groupeTermines = () => {
+  const liste = termines()
+  if (!liste.length) return ''
+  const ouvert = etat.terminesOuverts
+  return `<div class="lignes">
+    <button type="button" class="ligne" id="basculer-termines" aria-expanded="${ouvert}">
+      <span class="nom">Terminés</span><span class="resume">${liste.length}</span><span class="chevron">${ic('chevron', 16)}</span>
+    </button>
+    ${ouvert ? liste.map(ligneProjet).join('') : ''}
+  </div>`
+}
+
+const vueListe = () => {
+  const avecDate = dates()
+  const bientot = avecDate.filter((p) => joursRestants(p.echeance) <= 30)
+  const plusTard = avecDate.filter((p) => joursRestants(p.echeance) > 30)
+  const section = (titre, liste, note) => liste.length ? `<section class="section">
+      <div class="section-tete"><h2>${titre}</h2><span class="compte">${liste.length}</span><span class="note">${note}</span></div>
+      <div class="cartes">${liste.map(carteProjet).join('')}</div>
+    </section>` : ''
+  const libres = sansDate()
+  return `<div style="display:grid;gap:26px">
+    ${section('Dans les 30 jours', bientot, 'l’échéance approche')}
+    ${section('Plus tard', plusTard, 'triés par échéance')}
+    ${libres.length ? `<section class="section">
+      <div class="section-tete"><h2>Sans échéance</h2><span class="compte">${libres.length}</span><span class="note">des listes de notes, comme aujourd’hui</span></div>
+      <div class="lignes">${libres.map(ligneProjet).join('')}</div>
+    </section>` : ''}
+    ${groupeTermines() ? `<section class="section">${groupeTermines()}</section>` : ''}
+  </div>`
+}
+
+const railProjet = (p) => {
+  const nx = ouvertes(p).filter((n) => n.echeance).sort((a, b) => a.echeance.localeCompare(b.echeance)).slice(0, 2)
+  return `<div class="rail-item" data-couleur="${p.couleur}">
+    <div class="colonne-date">${dateFr(p.echeance, true)}<span class="j">${echeanceTexte(p.echeance)}</span></div>
+    <div class="colonne-trait"><span class="point"></span></div>
+    <div class="rail-contenu">
+      <a class="rail-titre" href="#/p/${p.id}"><h3>${p.nom}</h3><span class="compte-etapes">${faites(p).length}/${p.notes.length}</span></a>
+      <p class="rail-sous">${nx.length ? nx.map((n) => n.titre).join(' · ') : 'Tout est fait'}</p>
+    </div>
+  </div>`
+}
+
+const vueChronologie = () => {
+  const avecDate = dates()
+  const libres = sansDate()
+  return `<div style="display:grid;gap:28px">
+    <div class="rail">${avecDate.map(railProjet).join('')}</div>
+    ${libres.length ? `<section class="section">
+      <div class="section-tete"><h2>Sans échéance</h2><span class="compte">${libres.length}</span></div>
+      <div class="lignes">${libres.map(ligneProjet).join('')}</div>
+    </section>` : ''}
+    ${groupeTermines() ? `<section class="section">${groupeTermines()}</section>` : ''}
+  </div>`
+}
+
+const CONCEPTION = `<div class="conception">
+  <h2>Ce que ça change</h2>
+  <ul>
+    <li>${ic('check', 17)}<span>Un projet gagne <strong>une échéance</strong> et affiche son avancement : rien à ranger dans un second niveau.</span></li>
+    <li>${ic('check', 17)}<span>Les étapes d’un projet sont <strong>ses notes</strong> : aucune liste parallèle à tenir.</span></li>
+    <li>${ic('check', 17)}<span>Sans échéance, un projet reste <strong>la liste de notes d’aujourd’hui</strong>.</span></li>
+  </ul>
+</div>`
+
+const ligneNote = (n, projetId) => `<div class="note-ligne" data-fait="${n.fait}" data-note="${n.id}">
+    <button type="button" class="coche" data-coche="${n.id}" aria-label="${n.fait ? 'Rouvrir' : 'Marquer faite'}" aria-pressed="${n.fait}">${ic('check', 14)}</button>
+    <button type="button" class="note-titre" data-editer="${n.id}" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;font:inherit">${n.titre}</button>
+    <span class="note-quand${n.echeance && joursRestants(n.echeance) <= 14 && !n.fait ? ' proche' : ''}">${n.echeance ? dateFr(n.echeance, true) : ''}</span>
+    <span class="prio" data-p="${n.priorite}" title="Priorité ${n.priorite}"></span>
+  </div>`
+
+const vueProjet = (p) => {
+  const total = p.notes.length
+  const fait = faites(p).length
+  const aFaire = ouvertes(p).sort((a, b) => {
+    if (!a.echeance && !b.echeance) return 0
+    if (!a.echeance) return 1
+    if (!b.echeance) return -1
+    return a.echeance.localeCompare(b.echeance)
   })
-  document.querySelector('.bascule').addEventListener('click', (e) => {
-    const b = e.currentTarget
-    b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true')
-  })
+  const finies = faites(p)
+  return `<div class="projet-entete" data-couleur="${p.couleur}">
+    <p class="fil"><a href="#/">${lib().liste}</a><span aria-hidden="true">/</span><span>${p.nom}</span></p>
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <h1 style="font-size:1.75rem;display:flex;align-items:center;gap:11px;min-width:0"><span class="pastille" style="width:11px;height:11px"></span>${p.nom}</h1>
+        <button type="button" class="bouton discret" id="regler-projet" style="margin-left:auto">Réglages</button>
+      </div>
+      <div class="projet-meta">
+        ${p.echeance ? `<span>Échéance <span class="mono">${dateFr(p.echeance)}</span></span><span class="sep">·</span>${pilule(p.echeance)}<span class="sep">·</span>` : `<span>Sans échéance</span><span class="sep">·</span>`}
+        <span><span class="mono">${fait}/${total}</span> notes faites</span>
+      </div>
+    </div>
+    <div class="projet-progres"><span class="barre" style="height:8px"><span style="width:${pourcentage(p)}%"></span></span></div>
+  </div>
+  <form class="saisie" id="saisie" style="margin-top:6px">
+    <textarea id="saisie-texte" rows="1" placeholder="Ajouter une note à ce projet…" aria-label="Nouvelle note"></textarea>
+    <div class="saisie-barre">
+      <label class="champ-date">${ic('calendrier', 16)}<input type="date" id="saisie-date" aria-label="Échéance"></label>
+      <select id="saisie-prio" aria-label="Priorité">
+        <option value="aucune">Sans priorité</option><option value="basse">Basse</option><option value="moyenne">Moyenne</option><option value="haute">Haute</option>
+      </select>
+      <button type="submit" class="bouton principal pousse" style="min-height:32px">Ajouter</button>
+    </div>
+  </form>
+  <div style="display:grid;gap:20px">
+    <section class="section">
+      <div class="section-tete"><h2>À faire</h2><span class="compte">${aFaire.length}</span><span class="note">par échéance</span></div>
+      ${aFaire.length ? `<div class="notes">${aFaire.map((n) => ligneNote(n, p.id)).join('')}</div>` : `<p class="aide">Toutes les notes sont faites.</p>`}
+    </section>
+    ${finies.length ? `<section class="section">
+      <div class="section-tete"><h2>Faites</h2><span class="compte">${finies.length}</span>
+        <button type="button" class="lien-discret" id="basculer-faites" style="margin-left:auto">${etat.faitesOuverts ? 'Masquer' : 'Afficher'}</button></div>
+      ${etat.faitesOuverts ? `<div class="notes">${finies.map((n) => ligneNote(n, p.id)).join('')}</div>` : ''}
+    </section>` : ''}
+  </div>`
+}
 
-  theme(localStorage.getItem('carnet.fond.theme') === 'sombre' ? 'sombre' : 'clair')
-  version(localStorage.getItem('carnet.fond.version') === 'aujourdhui' ? 'aujourdhui' : 'proposition')
+const rendre = () => {
+  const titre = document.getElementById('titre')
+  const sous = document.getElementById('sous-titre')
+  const actions = document.getElementById('actions')
+  const vue = document.getElementById('vue')
+  const l = lib()
+  document.querySelectorAll('[data-lib-liste], [data-lib-liste2], [data-lib-liste3]').forEach((el) => (el.textContent = l.liste))
+  document.getElementById('nav-total').textContent = actifs().length
+  document.getElementById('barre-maquette').hidden = etat.page !== 'liste'
+
+  if (etat.page === 'projet') {
+    const p = projet(etat.projetId)
+    if (!p) { etat.page = 'liste'; return rendre() }
+    titre.hidden = true
+    sous.textContent = ''
+    actions.innerHTML = ''
+    vue.innerHTML = vueProjet(p)
+    brancherProjet(p)
+  } else {
+    titre.hidden = false
+    titre.querySelector('[data-lib-liste3]').textContent = l.liste
+    const avecDate = dates().length
+    sous.textContent = `${actifs().length} ${l.un}${actifs().length > 1 ? 's' : ''} ouvert${actifs().length > 1 ? 's' : ''} · ${avecDate} avec échéance · ${sansDate().length} sans échéance`
+    actions.innerHTML = `<button type="button" class="bouton principal" id="nouveau">${ic('plus', 17)}${l.nouveau}</button>`
+    actions.querySelector('#nouveau').addEventListener('click', () => ouvrirDialogue())
+    vue.innerHTML = (etat.vue === 'cartes' ? vueListe() : vueChronologie()) + CONCEPTION
+    brancherListe()
+  }
+  rendreCote()
+}
+
+const brancherListe = () => {
+  document.querySelectorAll('[data-ouvrir]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); allerProjet(el.dataset.ouvrir) }))
+  document.querySelectorAll('.carte-projet').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); allerProjet(el.dataset.ouvrir) }))
+  const t = document.getElementById('basculer-termines')
+  if (t) t.addEventListener('click', () => { etat.terminesOuverts = !etat.terminesOuverts; rendre(); document.getElementById('basculer-termines')?.focus() })
+}
+
+const brancherProjet = (p) => {
+  document.getElementById('regler-projet').addEventListener('click', () => ouvrirDialogue(p))
+  document.querySelectorAll('[data-coche]').forEach((el) => el.addEventListener('click', (e) => {
+    e.stopPropagation()
+    const n = p.notes.find((x) => x.id === el.dataset.coche)
+    n.fait = !n.fait
+    enregistrer(); rendre()
+  }))
+  document.querySelectorAll('.note-ligne').forEach((el) => el.addEventListener('click', () => ouvrirNote(p, el.dataset.note)))
+  const f = document.getElementById('saisie')
+  f.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const texte = document.getElementById('saisie-texte').value.trim()
+    if (!texte) return document.getElementById('saisie-texte').focus()
+    const prio = document.getElementById('saisie-prio').value
+    p.notes.push({
+      id: 'n' + Date.now(),
+      titre: texte,
+      corps: '',
+      echeance: document.getElementById('saisie-date').value || null,
+      priorite: prio === 'aucune' ? 'basse' : prio,
+      fait: false,
+    })
+    enregistrer(); rendre()
+  })
+  const txt = document.getElementById('saisie-texte')
+  txt.addEventListener('input', () => { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, innerHeight * 0.45) + 'px' })
+  txt.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit() } })
+  const bf = document.getElementById('basculer-faites')
+  if (bf) bf.addEventListener('click', () => { etat.faitesOuverts = !etat.faitesOuverts; rendre() })
+}
+
+const rendreCote = () => {
+  const ul = document.getElementById('nav-projets')
+  ul.innerHTML = actifs().map((p) => `<li><a class="lien nav-projet" href="#/p/${p.id}" data-id="${p.id}" data-couleur="${p.couleur}" ${etat.page === 'projet' && etat.projetId === p.id ? 'aria-current="page"' : ''}>
+      <span class="pastille"></span><span class="grow">${p.nom}</span>${ouvertes(p).length ? `<span class="lien-nombre">${ouvertes(p).length}</span>` : ''}</a></li>`).join('')
+  document.querySelectorAll('.nav-projet').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); allerProjet(el.dataset.id) }))
+}
+
+const allerProjet = (id) => {
+  etat.page = 'projet'; etat.projetId = id; etat.faitesOuverts = false
+  history.pushState({}, '', '#/p/' + id)
+  rendre()
+  window.scrollTo(0, 0)
+  fermerCote()
+}
+const allerListe = () => {
+  etat.page = 'liste'; etat.projetId = null
+  history.pushState({}, '', '#/')
+  rendre()
+}
+
+/* ---------- Fiche ---------- */
+const ouvrirNote = (p, id) => {
+  const n = p.notes.find((x) => x.id === id)
+  etat.noteId = id
+  document.getElementById('detail').classList.add('ouvert')
+  document.getElementById('detail').setAttribute('aria-hidden', 'false')
+  document.getElementById('voile').classList.add('ouvert')
+  document.getElementById('detail-surtitre').textContent = p.nom
+  const c = document.getElementById('detail-corps')
+  c.innerHTML = `<div class="champ"><input id="note-titre" placeholder="Titre de la note" aria-label="Titre"></div>
+    <div class="champ"><textarea id="note-corps" placeholder="Écrire ici…" aria-label="Note"></textarea></div>
+    <div class="duo">
+      <div class="champ"><label for="note-date">Échéance</label><input type="date" id="note-date"></div>
+      <div class="champ"><label for="note-prio">Priorité</label><select id="note-prio">${PRIORITES.map((x) => `<option value="${x}">${x}</option>`).join('')}</select></div>
+    </div>`
+  c.querySelector('#note-titre').value = n.titre
+  c.querySelector('#note-corps').value = n.corps || ''
+  c.querySelector('#note-date').value = n.echeance || ''
+  c.querySelector('#note-prio').value = n.priorite
+  const marquer = () => { document.getElementById('detail-etat').textContent = 'Enregistré'; enregistrer() }
+  c.querySelector('#note-titre').addEventListener('input', (e) => { n.titre = e.target.value; marquer() })
+  c.querySelector('#note-corps').addEventListener('input', (e) => { n.corps = e.target.value; marquer() })
+  c.querySelector('#note-date').addEventListener('change', (e) => { n.echeance = e.target.value || null; marquer() })
+  c.querySelector('#note-prio').addEventListener('change', (e) => { n.priorite = e.target.value; marquer() })
+  const b = document.getElementById('detail-basculer')
+  b.textContent = n.fait ? 'Rouvrir' : 'Marquer faite'
+  b.onclick = () => { n.fait = !n.fait; enregistrer(); rendre(); ouvrirNote(projet(p.id), id) }
+}
+
+const fermerNote = () => {
+  etat.noteId = null
+  document.getElementById('detail').classList.remove('ouvert')
+  document.getElementById('detail').setAttribute('aria-hidden', 'true')
+  document.getElementById('voile').classList.remove('ouvert')
+}
+
+/* ---------- Dialogue ---------- */
+let dialogueProjet = null
+const teintesEl = document.getElementById('teintes')
+let teinte = 'clay'
+const ouvrirDialogue = (p = null) => {
+  dialogueProjet = p
+  document.getElementById('dialogue-titre').textContent = p ? 'Réglages du ' + lib().un : lib().nouveau
+  document.getElementById('champ-nom').value = p ? p.nom : ''
+  document.getElementById('champ-echeance').value = p?.echeance || ''
+  teinte = p?.couleur || 'clay'
+  teintesEl.innerHTML = TEINTES.map((c) => `<button type="button" class="teinte" data-couleur="${c}" data-teinte="${c}" aria-pressed="${c === teinte}" aria-label="${c}"></button>`).join('')
+  teintesEl.querySelectorAll('[data-teinte]').forEach((b) => b.addEventListener('click', () => {
+    teinte = b.dataset.teinte
+    teintesEl.querySelectorAll('[data-teinte]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.teinte === teinte)))
+  }))
+  document.getElementById('dialogue-valider').textContent = p ? 'Enregistrer' : 'Créer'
+  document.getElementById('dialogue').showModal()
+}
+document.getElementById('dialogue-fermer').addEventListener('click', () => document.getElementById('dialogue').close())
+document.getElementById('dialogue-annuler').addEventListener('click', () => document.getElementById('dialogue').close())
+document.getElementById('form-projet').addEventListener('submit', (e) => {
+  e.preventDefault()
+  const nom = document.getElementById('champ-nom').value.trim()
+  if (!nom) return
+  const echeance = document.getElementById('champ-echeance').value || null
+  if (dialogueProjet) {
+    Object.assign(dialogueProjet, { nom, echeance, couleur: teinte })
+  } else {
+    etat.projets.unshift({ id: 'p' + Date.now(), nom, couleur: teinte, echeance, notes: [] })
+  }
+  enregistrer()
+  document.getElementById('dialogue').close()
+  rendre()
+})
+document.getElementById('nav-nouveau').addEventListener('click', () => ouvrirDialogue())
+
+/* ---------- Côté / thème / maquette ---------- */
+const fermerCote = () => { document.getElementById('cote').classList.remove('ouvert'); document.getElementById('voile-cote').classList.remove('ouvert') }
+document.getElementById('ouvrir-cote').addEventListener('click', () => { document.getElementById('cote').classList.add('ouvert'); document.getElementById('voile-cote').classList.add('ouvert') })
+document.getElementById('voile-cote').addEventListener('click', fermerCote)
+document.getElementById('voile').addEventListener('click', fermerNote)
+document.getElementById('detail-fermer').addEventListener('click', fermerNote)
+
+const appliquerTheme = () => {
+  const clair = etat.apparence !== 'sombre' && !(etat.apparence === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
+  document.documentElement.dataset.theme = clair ? 'clair' : 'sombre'
+  document.getElementById('apparence-nom').textContent = etat.apparence === 'auto' ? 'Auto' : clair ? 'Clair' : 'Sombre'
+}
+document.getElementById('apparence').addEventListener('click', () => {
+  etat.apparence = etat.apparence === 'clair' ? 'sombre' : etat.apparence === 'sombre' ? 'auto' : 'clair'
+  localStorage.setItem('carnet-maquette.apparence', etat.apparence)
+  appliquerTheme()
+})
+
+document.querySelectorAll('#seg-vocab button').forEach((b) => b.addEventListener('click', () => {
+  etat.vocab = b.dataset.vocab
+  localStorage.setItem('carnet-maquette.vocabulaire', etat.vocab)
+  document.querySelectorAll('#seg-vocab button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+  rendre()
+}))
+document.querySelectorAll('#seg-layout button').forEach((b) => b.addEventListener('click', () => {
+  etat.vue = b.dataset.vue
+  localStorage.setItem('carnet-maquette.vue', etat.vue)
+  document.querySelectorAll('#seg-layout button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+  rendre()
+}))
+
+document.getElementById('reinit').addEventListener('click', () => {
+  localStorage.removeItem(CLE)
+  etat.projets = charger()
+  rendre()
+})
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return
+  if (document.getElementById('dialogue').open) return
+  if (etat.noteId) return fermerNote()
+  if (etat.page === 'projet') return allerListe()
+  fermerCote()
+})
+
+/* ---------- Démarrage ---------- */
+etat.projets = charger()
+document.querySelectorAll('#seg-vocab button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.vocab === etat.vocab)))
+document.querySelectorAll('#seg-layout button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.vue === etat.vue)))
+appliquerTheme()
+
+const route = () => {
+  const m = location.hash.match(/^#\/p\/(.+)$/)
+  if (m) { etat.page = 'projet'; etat.projetId = m[1] } else { etat.page = 'liste'; etat.projetId = null }
+  rendre()
+}
+window.addEventListener('hashchange', route)
+route()
+
 </script>
 </body>
 </html>
