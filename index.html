@@ -385,6 +385,21 @@ dialog.boite::backdrop { background: var(--scrim) }
 .seg-nature { flex: 0 0 auto }
 .seg-nature button { padding: 4px 9px; font-size: .75rem }
 
+/* ---------- Groupes d'idées ---------- */
+.groupes { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 16px 20px }
+.groupe { display: grid; gap: 7px; min-width: 0; align-content: start }
+.groupe-nom {
+  font-size: .75rem; font-weight: 600; letter-spacing: .03em; color: var(--text-muted);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.champ-groupe {
+  min-height: 32px; width: 168px; padding: 0 9px; border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); font: inherit; font-size: .8125rem; outline: none;
+}
+.champ-groupe::placeholder { color: color-mix(in srgb, var(--text) 30%, var(--text-muted)) }
+.champ-groupe:focus { border-color: var(--accent) }
+@media (max-width: 599px) { .groupes { gap: 14px } }
+
 /* ---------- Boîte d'entrée ---------- */
 .maquette-legende { flex: 1 0 100%; margin: 0; font-size: .8125rem; color: var(--text-muted) }
 .note-ligne.avec-ranger { grid-template-columns: 34px 1fr auto auto 118px }
@@ -527,7 +542,7 @@ const ic = (nom, taille = 20) => `<svg viewBox="0 0 24 24" width="${taille}" hei
 
 const TEINTES = ['clay', 'ochre', 'moss', 'teal', 'slate', 'plum', 'rose', 'stone']
 const PRIORITES = ['haute', 'moyenne', 'basse']
-const SEED = [{"id": "noel", "nom": "Noël 2026", "couleur": "clay", "echeance": "2026-12-25", "notes": [{"id": "n1", "titre": "Lister les cadeaux par personne", "corps": "Maman, Papa, Léa, les grands-parents. Une ligne par personne, on barre au fur et à mesure.", "echeance": "2026-11-23", "priorite": "haute", "fait": true}, {"id": "n2", "titre": "Un livre de cuisine pour Maman ?", "corps": "Le grand livre des pâtes, vu à la librairie de la place.", "echeance": null, "priorite": "moyenne", "fait": false, "idee": true}, {"id": "n3", "titre": "Pour Papa : une lampe d’atelier ?", "corps": "La même que celle de l’atelier, en plus petit pour le garage.", "echeance": null, "priorite": "moyenne", "fait": false, "idee": true}, {"id": "n4", "titre": "Commander les livres", "corps": "Commander avant le 12 pour être livré à temps.", "echeance": "2026-12-12", "priorite": "haute", "fait": false}, {"id": "n5", "titre": "Réserver le train du 23", "corps": "", "echeance": "2026-12-09", "priorite": "haute", "fait": false}, {"id": "n6", "titre": "Un jeu de cartes pour Léa ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "n7", "titre": "Préparer la table du réveillon", "corps": "Nappe, bougies, et sortir les verres du grenier.", "echeance": "2026-12-24", "priorite": "basse", "fait": false}, {"id": "n8", "titre": "Pour Toto : on ne sait pas encore", "corps": "Une BD ? Il a déjà tout lu. À voir avec lui.", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "n9", "titre": "Chaussettes pour Titi ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "n10", "titre": "Acheter le coffret pour Tata à la librairie de la place", "corps": "Celui qu’elle a montré en novembre, en vitrine.", "echeance": "2026-12-15", "priorite": "haute", "fait": false}]}, {"id": "lisbonne", "nom": "Voyage — Lisbonne", "couleur": "teal", "echeance": "2027-04-18", "notes": [{"id": "v1", "titre": "Choisir les dates", "corps": "Une semaine en avril, hors vacances scolaires.", "echeance": "2026-11-02", "priorite": "moyenne", "fait": true}, {"id": "v2", "titre": "Réserver les billets", "corps": "Comparer le train et l’avion ; l’avion est plus court depuis Metz.", "echeance": "2027-01-10", "priorite": "haute", "fait": false}, {"id": "v3", "titre": "Trouver un logement à Alfama", "corps": "", "echeance": "2027-02-01", "priorite": "moyenne", "fait": false}, {"id": "v4", "titre": "Lister les visites", "corps": "Belém, le château, le marché de Campo de Ourique.", "echeance": "2027-03-01", "priorite": "basse", "fait": false}, {"id": "v5", "titre": "Assurance voyage", "corps": "", "echeance": "2027-04-01", "priorite": "basse", "fait": false}, {"id": "v6", "titre": "Un cours de cuisine portugaise ?", "corps": "À chercher sur place plutôt qu’à réserver d’avance.", "echeance": null, "priorite": "basse", "fait": false, "idee": true}, {"id": "v7", "titre": "Un resto de poisson à Alfama ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}]}, {"id": "impots", "nom": "Impôts 2027", "couleur": "plum", "echeance": "2027-05-31", "notes": [{"id": "i1", "titre": "Rassembler les justificatifs", "corps": "Dons, frais de télétravail, travaux de l’appartement.", "echeance": "2027-04-15", "priorite": "moyenne", "fait": false}, {"id": "i2", "titre": "Vérifier la déclaration préremplie", "corps": "", "echeance": "2027-05-01", "priorite": "haute", "fait": false}, {"id": "i3", "titre": "Archiver l’avis d’imposition", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "genealogie", "nom": "Généalogie — livret de famille", "couleur": "moss", "echeance": "2027-06-30", "notes": [{"id": "g1", "titre": "Récupérer les actes de naissance", "corps": "Mairie de Montigny pour les trois dernières générations.", "echeance": "2027-03-20", "priorite": "moyenne", "fait": false}, {"id": "g2", "titre": "Numériser les photos de famille", "corps": "Le carton du grenier, à trier avec Maman.", "echeance": "2027-02-10", "priorite": "basse", "fait": false}, {"id": "g3", "titre": "Mettre en page le livret", "corps": "", "echeance": "2027-05-15", "priorite": "basse", "fait": false}, {"id": "g4", "titre": "Offrir un exemplaire à chaque cousin ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}]}, {"id": "applis", "nom": "Idées d’applis", "couleur": "stone", "echeance": null, "notes": [{"id": "a1", "titre": "Un widget pour les promos U", "corps": "", "echeance": null, "priorite": "moyenne", "fait": true}, {"id": "a2", "titre": "Gestionnaire de prises", "corps": "", "echeance": null, "priorite": "basse", "fait": false}, {"id": "a3", "titre": "Lire les ordonnances à la voix", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "homelab", "nom": "Homelab", "couleur": "slate", "echeance": null, "notes": [{"id": "h1", "titre": "Sauvegarder les conteneurs", "corps": "", "echeance": null, "priorite": "haute", "fait": false}, {"id": "h2", "titre": "Réparer le disque du NAS", "corps": "", "echeance": null, "priorite": "moyenne", "fait": false}]}, {"id": "demenagement", "nom": "Déménagement du bureau", "couleur": "ochre", "echeance": "2026-10-23", "termine": true, "notes": [{"id": "d1", "titre": "Réserver le camion", "corps": "", "echeance": "2026-09-23", "priorite": "haute", "fait": true}, {"id": "d2", "titre": "Branché le réseau", "corps": "", "echeance": "2026-10-18", "priorite": "moyenne", "fait": true}]}]
+const SEED = [{"id": "noel", "nom": "Noël 2026", "couleur": "clay", "echeance": "2026-12-25", "notes": [{"id": "n1", "titre": "Lister les cadeaux par personne", "corps": "Maman, Papa, Léa, les grands-parents. Une ligne par personne, on barre au fur et à mesure.", "echeance": "2026-11-23", "priorite": "haute", "fait": true}, {"id": "n2", "titre": "Un livre de cuisine ?", "corps": "Le grand livre des pâtes, vu à la librairie de la place.", "echeance": null, "priorite": "moyenne", "fait": false, "idee": true, "groupe": "Maman"}, {"id": "n3", "titre": "Une lampe d’atelier ?", "corps": "La même que celle de l’atelier, en plus petit pour le garage.", "echeance": null, "priorite": "moyenne", "fait": false, "idee": true, "groupe": "Papa"}, {"id": "n4", "titre": "Commander les livres", "corps": "Commander avant le 12 pour être livré à temps.", "echeance": "2026-12-12", "priorite": "haute", "fait": false}, {"id": "n5", "titre": "Réserver le train du 23", "corps": "", "echeance": "2026-12-09", "priorite": "haute", "fait": false}, {"id": "n6", "titre": "Un jeu de cartes ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true, "groupe": "Léa"}, {"id": "n7", "titre": "Préparer la table du réveillon", "corps": "Nappe, bougies, et sortir les verres du grenier.", "echeance": "2026-12-24", "priorite": "basse", "fait": false}, {"id": "n8", "titre": "On ne sait pas encore", "corps": "Une BD ? Il a déjà tout lu. À voir avec lui.", "echeance": null, "priorite": "basse", "fait": false, "idee": true, "groupe": "Toto"}, {"id": "n9", "titre": "Des chaussettes ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true, "groupe": "Titi"}, {"id": "n10", "titre": "Acheter le coffret pour Tata à la librairie de la place", "corps": "Celui qu’elle a montré en novembre, en vitrine.", "echeance": "2026-12-15", "priorite": "haute", "fait": false}]}, {"id": "lisbonne", "nom": "Voyage — Lisbonne", "couleur": "teal", "echeance": "2027-04-18", "notes": [{"id": "v1", "titre": "Choisir les dates", "corps": "Une semaine en avril, hors vacances scolaires.", "echeance": "2026-11-02", "priorite": "moyenne", "fait": true}, {"id": "v2", "titre": "Réserver les billets", "corps": "Comparer le train et l’avion ; l’avion est plus court depuis Metz.", "echeance": "2027-01-10", "priorite": "haute", "fait": false}, {"id": "v3", "titre": "Trouver un logement à Alfama", "corps": "", "echeance": "2027-02-01", "priorite": "moyenne", "fait": false}, {"id": "v4", "titre": "Lister les visites", "corps": "Belém, le château, le marché de Campo de Ourique.", "echeance": "2027-03-01", "priorite": "basse", "fait": false}, {"id": "v5", "titre": "Assurance voyage", "corps": "", "echeance": "2027-04-01", "priorite": "basse", "fait": false}, {"id": "v6", "titre": "Un cours de cuisine ?", "corps": "À chercher sur place plutôt qu’à réserver d’avance.", "echeance": null, "priorite": "basse", "fait": false, "idee": true, "groupe": "À voir"}, {"id": "v7", "titre": "Un resto de poisson à Alfama ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true, "groupe": "Restos"}]}, {"id": "impots", "nom": "Impôts 2027", "couleur": "plum", "echeance": "2027-05-31", "notes": [{"id": "i1", "titre": "Rassembler les justificatifs", "corps": "Dons, frais de télétravail, travaux de l’appartement.", "echeance": "2027-04-15", "priorite": "moyenne", "fait": false}, {"id": "i2", "titre": "Vérifier la déclaration préremplie", "corps": "", "echeance": "2027-05-01", "priorite": "haute", "fait": false}, {"id": "i3", "titre": "Archiver l’avis d’imposition", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "genealogie", "nom": "Généalogie — livret de famille", "couleur": "moss", "echeance": "2027-06-30", "notes": [{"id": "g1", "titre": "Récupérer les actes de naissance", "corps": "Mairie de Montigny pour les trois dernières générations.", "echeance": "2027-03-20", "priorite": "moyenne", "fait": false}, {"id": "g2", "titre": "Numériser les photos de famille", "corps": "Le carton du grenier, à trier avec Maman.", "echeance": "2027-02-10", "priorite": "basse", "fait": false}, {"id": "g3", "titre": "Mettre en page le livret", "corps": "", "echeance": "2027-05-15", "priorite": "basse", "fait": false}, {"id": "g4", "titre": "Offrir un exemplaire à chaque cousin ?", "corps": "", "echeance": null, "priorite": "basse", "fait": false, "idee": true}]}, {"id": "applis", "nom": "Idées d’applis", "couleur": "stone", "echeance": null, "notes": [{"id": "a1", "titre": "Un widget pour les promos U", "corps": "", "echeance": null, "priorite": "moyenne", "fait": true}, {"id": "a2", "titre": "Gestionnaire de prises", "corps": "", "echeance": null, "priorite": "basse", "fait": false}, {"id": "a3", "titre": "Lire les ordonnances à la voix", "corps": "", "echeance": null, "priorite": "basse", "fait": false}]}, {"id": "homelab", "nom": "Homelab", "couleur": "slate", "echeance": null, "notes": [{"id": "h1", "titre": "Sauvegarder les conteneurs", "corps": "", "echeance": null, "priorite": "haute", "fait": false}, {"id": "h2", "titre": "Réparer le disque du NAS", "corps": "", "echeance": null, "priorite": "moyenne", "fait": false}]}, {"id": "demenagement", "nom": "Déménagement du bureau", "couleur": "ochre", "echeance": "2026-10-23", "termine": true, "notes": [{"id": "d1", "titre": "Réserver le camion", "corps": "", "echeance": "2026-09-23", "priorite": "haute", "fait": true}, {"id": "d2", "titre": "Branché le réseau", "corps": "", "echeance": "2026-10-18", "priorite": "moyenne", "fait": true}]}]
 const CLE = 'carnet-maquette.projets.v1'
 const CLE_VRAC = 'carnet-maquette.vrac.v1'
 const SEED_VRAC = [
@@ -851,6 +866,38 @@ const ligneNote = (n, projetId) => `<div class="note-ligne" data-fait="${n.fait}
 
 let natureSaisie = 'etape'
 
+const groupesDe = (p) => {
+  const noms = []
+  const parGroupe = new Map()
+  for (const n of idees(p)) {
+    const g = (n.groupe || '').trim()
+    if (!parGroupe.has(g)) { parGroupe.set(g, []); noms.push(g) }
+    parGroupe.get(g).push(n)
+  }
+  const nommes = noms.filter((g) => g !== '').sort((a, b) => a.localeCompare(b, 'fr'))
+  const reste = noms.includes('') ? [{ nom: '', notes: parGroupe.get('') }] : []
+  return [...nommes.map((g) => ({ nom: g, notes: parGroupe.get(g) })), ...reste]
+}
+const nomsGroupes = (p) => groupesDe(p).map((g) => g.nom).filter(Boolean)
+
+const blocIdees = (notes) => etat.apparenceIdees === 'pastilles'
+  ? `<div class="idees">${notes.map(ligneIdee).join('')}</div>`
+  : `<div class="notes">${notes.map(ligneIdee).join('')}</div>`
+
+const sectionIdees = (p) => {
+  const liste = idees(p)
+  if (!liste.length) return ''
+  const groupes = groupesDe(p)
+  const groupesNommes = groupes.some((g) => g.nom)
+  const corps = groupesNommes
+    ? `<div class="groupes">${groupes.map((g) => `<div class="groupe"><span class="groupe-nom">${g.nom || 'Sans groupe'}</span>${blocIdees(g.notes)}</div>`).join('')}</div>`
+    : blocIdees(liste)
+  return `<section class="section">
+      <div class="section-tete"><h2>Idées</h2><span class="compte">${liste.length}</span><span class="note">sans échéance, à mûrir</span></div>
+      ${corps}
+    </section>`
+}
+
 const ligneIdee = (n) => etat.apparenceIdees === 'pastilles'
   ? `<button type="button" class="idee-pastille" data-idee="${n.id}" ${n.corps ? `title="${n.corps.replace(/"/g, '&quot;')}"` : ''}>${n.titre}</button>`
   : `<button type="button" class="idee-ligne" data-idee="${n.id}"><span class="mot">idée</span><span class="texte">${n.titre}</span></button>`
@@ -889,6 +936,8 @@ const vueProjet = (p) => {
         <button type="button" data-nature="idee" aria-pressed="${natureSaisie === 'idee'}">Idée</button>
       </div>` : ''}
       <label class="champ-date"${separees() && natureSaisie === 'idee' ? ' hidden' : ''}>${ic('calendrier', 16)}<input type="date" id="saisie-date" aria-label="Échéance"></label>
+      ${separees() ? `<input id="saisie-groupe" class="champ-groupe" list="groupes-saisie" placeholder="Groupe (facultatif)" aria-label="Groupe de l’idée"${natureSaisie === 'idee' ? '' : ' hidden'}>
+      <datalist id="groupes-saisie">${nomsGroupes(p).map((g) => `<option value="${g}"></option>`).join('')}</datalist>` : ''}
       <select id="saisie-prio" aria-label="Priorité">
         <option value="aucune">Sans priorité</option><option value="basse">Basse</option><option value="moyenne">Moyenne</option><option value="haute">Haute</option>
       </select>
@@ -900,12 +949,7 @@ const vueProjet = (p) => {
       <div class="section-tete"><h2>Étapes</h2><span class="compte">${aFaire.length}</span><span class="note">par échéance</span></div>
       ${aFaire.length ? `<div class="notes">${aFaire.map((n) => ligneNote(n, p.id)).join('')}</div>` : `<p class="aide">${total ? 'Toutes les étapes sont faites.' : 'Aucune étape pour l’instant.'}</p>`}
     </section>
-    ${listeIdees.length ? `<section class="section">
-      <div class="section-tete"><h2>Idées</h2><span class="compte">${listeIdees.length}</span><span class="note">sans échéance, à mûrir</span></div>
-      ${etat.apparenceIdees === 'pastilles'
-        ? `<div class="idees">${listeIdees.map(ligneIdee).join('')}</div>`
-        : `<div class="notes">${listeIdees.map(ligneIdee).join('')}</div>`}
-    </section>` : ''}
+    ${sectionIdees(p)}
     ${finies.length ? `<section class="section">
       <div class="section-tete"><h2>Faites</h2><span class="compte">${finies.length}</span>
         <button type="button" class="lien-discret" id="basculer-faites" style="margin-left:auto">${etat.faitesOuverts ? 'Masquer' : 'Afficher'}</button></div>
@@ -981,6 +1025,8 @@ const brancherProjet = (p) => {
     natureSaisie = b.dataset.nature
     document.querySelectorAll('[data-nature]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.nature === natureSaisie)))
     document.querySelector('#saisie .champ-date').hidden = natureSaisie === 'idee'
+    const champGroupe = document.getElementById('saisie-groupe')
+    if (champGroupe) champGroupe.hidden = natureSaisie !== 'idee'
     document.getElementById('saisie-texte').placeholder = natureSaisie === 'idee' ? 'Une idée pour ce projet — pas encore une étape…' : 'Ajouter une étape à ce projet…'
     document.getElementById('saisie-texte').focus()
   }))
@@ -999,7 +1045,7 @@ const brancherProjet = (p) => {
       echeance: idee ? null : (document.getElementById('saisie-date').value || null),
       priorite: prio === 'aucune' ? 'basse' : prio,
       fait: false,
-      ...(idee ? { idee: true } : {}),
+      ...(idee ? { idee: true, groupe: (document.getElementById('saisie-groupe')?.value || '').trim() || null } : {}),
     })
     enregistrer(); rendre()
   })
@@ -1050,6 +1096,9 @@ const ouvrirNote = (p, id) => {
       <div class="champ"><label for="note-date">Échéance</label><input type="date" id="note-date"></div>
       <div class="champ"><label for="note-prio">Priorité</label><select id="note-prio">${PRIORITES.map((x) => `<option value="${x}">${x}</option>`).join('')}</select></div>
     </div>
+    ${n.idee && separees() ? `<div class="champ"><label for="note-groupe">Groupe (facultatif)</label>
+      <input id="note-groupe" list="groupes-note" placeholder="une personne, un type…" value="${n.groupe || ''}">
+      <datalist id="groupes-note">${nomsGroupes(projet(projetDe(n)) || { notes: [] }).map((g) => `<option value="${g}"></option>`).join('')}</datalist></div>` : ''}
     <div class="champ"><label for="note-projet">Ranger dans</label><select id="note-projet">${optionsProjet(projetDe(n))}</select></div>`
   c.querySelector('#note-titre').value = n.titre
   c.querySelector('#note-corps').value = n.corps || ''
@@ -1060,6 +1109,8 @@ const ouvrirNote = (p, id) => {
   c.querySelector('#note-corps').addEventListener('input', (e) => { n.corps = e.target.value; marquer() })
   c.querySelector('#note-date').addEventListener('change', (e) => { n.echeance = e.target.value || null; marquer() })
   c.querySelector('#note-prio').addEventListener('change', (e) => { n.priorite = e.target.value; marquer() })
+  const champGroupeNote = c.querySelector('#note-groupe')
+  if (champGroupeNote) champGroupeNote.addEventListener('change', (e) => { n.groupe = e.target.value.trim() || null; marquer(); rendre() })
   c.querySelector('#note-projet').addEventListener('change', (e) => {
     const cible = e.target.value
     retirer(n)

@@ -24,6 +24,9 @@ encore flou, un resto qu'on verra sur place. La barre « Maquette » fait varier
   cochent et comptent dans l'avancement ; les **idées** vivent dessous en pastilles, sans échéance et
   hors de la barre. « En faire une étape » fait passer une idée dans les étapes le jour où c'est
   décidé. Un champ sur la note (idée / étape), « étape » par défaut : aucune note existante ne bouge.
+  Chaque idée peut porter un **groupe facultatif** — une personne pour Noël, un type pour un voyage
+  (« Restos », « Boutiques ») — et les idées se rangent alors en tuiles par groupe. Texte libre, avec
+  les groupes du projet déjà utilisés en suggestion ; une idée sans groupe reste avec les autres.
 - **Projet + boîte** : pareil, plus une boîte d'entrée pour une idée qui n'a pas encore de projet.
 - **Tout mêlé (aujourd'hui)** : une seule liste, les idées comptent comme des étapes. C'est ce que
   la maquette propose de corriger.
